@@ -3,7 +3,8 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import { SITE, SERVICES, BOROUGHS, NAV } from '../data/site';
-const company = NAV.filter((n) => n.label !== 'Services');
+const order = ['About', 'Projects', 'Team', 'Suppliers', 'Contact'];
+const company = order.map((l) => NAV.find((n) => n.label === l)!).filter(Boolean);
 ---
 <footer class="footer">
   <div class="container">

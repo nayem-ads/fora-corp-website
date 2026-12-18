@@ -9,7 +9,8 @@ import { NAV, SITE } from '../data/site';
 ---
 <div class="utility" role="note" aria-label="What we offer">
   <div class="utility__inner">
-    <p class="utility__group">
+    <p class="utility__mobile">Emergency repair? <a href={SITE.phoneHref}>Call {SITE.phone}</a></p>
+    <p class="utility__group utility__left">
       <span>Emergency service</span><span class="utility__div" aria-hidden="true"></span>
       <span>Free estimates</span><span class="utility__div" aria-hidden="true"></span>
       <span>Warranties on our work</span>
@@ -61,6 +62,8 @@ import { NAV, SITE } from '../data/site';
   .utility__group { display: flex; align-items: center; gap: 18px; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; }
   .utility__div { width: 1px; height: 12px; background: var(--white); flex: none; }
   .utility__phone { font-size: 15px; font-weight: 600; }
+  .utility__mobile { display: none; font-size: 14px; line-height: 20px; font-weight: 500; }
+  .utility__mobile a { font-weight: 600; }
   .utility__phone:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--line); transition: box-shadow 200ms ease; }
@@ -110,13 +113,12 @@ import { NAV, SITE } from '../data/site';
     .m-actions { display: flex; }
     .utility__right { display: none; }
     .utility__inner { justify-content: center; }
-    .logo :global(.logo__img), .site-header.is-stuck .logo :global(.logo__img) { width: 97px; height: 48px; }
   }
   @media (max-width: 767px) {
-    .utility__group { gap: 10px; font-size: 13px; }
-    .utility__div { height: 10px; }
+    .utility__left { display: none; }
+    .utility__mobile { display: block; }
+    .logo :global(.logo__img), .site-header.is-stuck .logo :global(.logo__img) { width: 97px; height: 48px; }
   }
-  @media (max-width: 374px) { .utility__group > span:nth-child(5), .utility__group > span:nth-child(4) { display: none; } }
 </style>
 
 <script>
