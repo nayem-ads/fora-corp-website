@@ -8,8 +8,8 @@ import heroPhoto from '../../assets/photos/scaffold-brick-wide.jpg';
 
 const poster = HERO_VIDEO ? await getImage({ src: heroPhoto, width: 1920, format: 'webp' }) : null;
 
-const promises = [
-  { title: 'Emergency service', text: 'When a facade, parapet or roof can’t wait, call the office. We take emergency exterior repairs.' },
+const promises: { title: string; text: string; href?: string }[] = [
+  { title: 'Emergency service', href: '/emergency-service/', text: 'When a facade, parapet or roof can’t wait, call the office. We take emergency exterior repairs.' },
   { title: 'Warranties', text: 'We stand behind our work with a warranty. Ask for the terms with your estimate.' },
   { title: 'Free estimates', text: 'Tell us about the building. We look at the exterior and price the work at no cost.' },
 ];
@@ -64,7 +64,7 @@ const promises = [
       <ul class="promises__list" role="list">
         {promises.map((p) => (
           <li class="promise">
-            <h2 class="promise__title">{p.title}</h2>
+            <h2 class="promise__title">{p.href ? <a href={p.href}>{p.title}</a> : p.title}</h2>
             <p class="promise__text">{p.text}</p>
           </li>
         ))}
@@ -81,6 +81,9 @@ const promises = [
 </section>
 
 <script>
+  const card = document.querySelector<HTMLElement>('.promises');
+  card?.addEventListener('animationend', () => card.classList.add('is-done'), { once: true });
+
   const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
   const playBtn = document.querySelector<HTMLButtonElement>('[data-film-play]');
   if (video) {
@@ -139,15 +142,19 @@ const promises = [
   .promises {
     display: flex; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
     box-shadow: 0 8px 18px -2px rgba(10, 33, 18, 0.18), 0 30px 60px -12px rgba(10, 33, 18, 0.34);
-    animation: promises-rise 600ms cubic-bezier(0.2, 0.7, 0.1, 1) 200ms both;
+    animation: promises-rise 600ms cubic-bezier(0.2, 0.7, 0.1, 1) 200ms backwards;
   }
   @keyframes promises-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  /* Drop the animation once played so no composited layer lingers (Chromium full-page captures skip it). */
+  .promises.is-done { animation: none; }
   @media (prefers-reduced-motion: reduce) { .promises { animation: none; } }
 
   .promises__list { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
   .promise { display: flex; flex-direction: column; gap: 10px; padding: 31px 32px; border-right: 1px solid var(--line); }
   .promise:last-child { border-right: 0; }
   .promise__title { color: var(--forest); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.005em; }
+  .promise__title a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1.5px; transition: text-decoration-color 160ms ease; }
+  .promise__title a:hover { text-decoration-color: currentColor; }
   .promise__text { color: var(--stone); font-size: 14px; line-height: 21px; }
 
   .promises__call {

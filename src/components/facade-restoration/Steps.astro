@@ -1,0 +1,47 @@
+---
+// Figma V4 Facade Restoration: desktop 35:231 "How a job runs".
+const steps = [
+  { n: '01', title: 'Tell us about the building', text: 'Call the office or send the form with the address and what you are seeing.' },
+  { n: '02', title: 'We look at the exterior', text: 'We come out, look at the building and price the work. The estimate is free.' },
+  { n: '03', title: 'Scope and terms in writing', text: 'A written estimate of the work, with the warranty terms.' },
+  { n: '04', title: 'Our crew does the work', text: 'We set up access, including suspended scaffolding where the job needs it, and carry out the repairs.' },
+];
+---
+<section class="steps bg-bone" aria-labelledby="steps-title">
+  <div class="container steps__inner">
+    <h2 id="steps-title" class="t-h2 text-forest" data-reveal>How a job runs</h2>
+    <ol class="steps__list" role="list">
+      {steps.map((s) => (
+        <li class="step" data-reveal>
+          <span class="step__n" aria-hidden="true">{s.n}</span>
+          <h3 class="t-h4 text-forest step__title"><span class="sr-only">Step {Number(s.n)}: </span>{s.title}</h3>
+          <p class="step__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps { padding-block: 96px; }
+  .steps__inner { display: flex; flex-direction: column; gap: 48px; }
+  .steps__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+  .step { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 2px solid var(--forest); }
+  .step__n { color: var(--forest); font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.015em; }
+  .step__text { font-size: 16px; line-height: 25px; }
+
+  @media (max-width: 1023px) {
+    .steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  }
+  /* Mobile: a numbered run-down — number in its own column, rule across the top of each step */
+  @media (max-width: 767px) {
+    .steps { padding-block: 56px; }
+    .steps__inner { gap: 24px; }
+    .steps__list { grid-template-columns: 1fr; row-gap: 0; }
+    .step { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 8px; row-gap: 6px; padding: 18px 0 22px; border-top-width: 1.5px; }
+    .step:last-child { padding-bottom: 0; }
+    .step__n { grid-row: 1 / span 2; font-size: 24px; line-height: 26px; letter-spacing: -0.01em; }
+    .step__title { grid-column: 2; font-size: 18px; line-height: 24px; }
+    .step__text { grid-column: 2; font-size: 15px; line-height: 23px; }
+  }
+</style>

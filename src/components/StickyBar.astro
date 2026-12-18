@@ -3,10 +3,11 @@
 import Icon from './Icon.astro';
 import Button from './Button.astro';
 import { SITE } from '../data/site';
+const { estimateHref = '#estimate' } = Astro.props as { estimateHref?: string };
 ---
 <div class="sticky-bar" data-sticky-bar>
   <a href={SITE.phoneHref} class="sticky-bar__call" aria-label={`Call ${SITE.phone}`}><Icon name="phone" /></a>
-  <Button block class="sticky-bar__cta" />
+  <Button block class="sticky-bar__cta" href={estimateHref} />
 </div>
 
 <style>

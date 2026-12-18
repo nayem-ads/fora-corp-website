@@ -35,7 +35,7 @@ const stats = [
     <div class="about__copy">
       <div class="about__main" data-reveal>
         <h2 id="about-title" class="about__title t-h2">
-          <span>Exterior building restoration,</span>
+          <span>Exterior building restoration,</span>{' '}
           <span>start to finish.</span>
         </h2>
         <p class="about__lead">
@@ -73,7 +73,7 @@ const stats = [
   .about__row { display: grid; grid-template-columns: minmax(0, 520fr) minmax(0, 656fr); column-gap: clamp(40px, 7.2vw, 104px); align-items: stretch; }
 
   /* Photo (24:3) */
-  .about__photo { position: relative; aspect-ratio: 520 / 712; overflow: hidden; background: var(--mist); }
+  .about__photo { position: relative; width: 100%; align-self: start; aspect-ratio: 520 / 712; overflow: hidden; background: var(--mist); }
   .about__photo :global(picture) { position: absolute; inset: 0; }
   .about__photo :global(.about__img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
   .about__caption {

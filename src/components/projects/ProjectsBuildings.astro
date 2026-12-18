@@ -1,0 +1,79 @@
+---
+// Figma V4 Projects: desktop 36:553 "Buildings" — the home wall (21:168) extended to three rows of four (12 photos),
+// intro 440 wide. Page-local variant; the home component stays untouched. Static wall per Figma motion notes.
+import { Picture } from 'astro:assets';
+import brickTrees from '../../assets/photos/brick-building-trees.jpg';
+import brickTanCorner from './photos/brick-tan-corner-trees.jpg';
+import cornerWhite from '../../assets/photos/building-corner-white.jpg';
+import tallStreet from '../../assets/photos/building-tall-street.jpg';
+import brownstone from './photos/brownstone-fire-escapes.jpg';
+import church from '../../assets/photos/church-facade.jpg';
+import treesStreet from '../../assets/photos/building-trees-street.jpg';
+import whiteTower from './photos/white-tower-trees.jpg';
+import brickVan from './photos/brick-avenue-white-van.jpg';
+import towerStreet from '../../assets/photos/tower-street.jpg';
+import brickCorner from '../../assets/photos/building-brick-corner.jpg';
+import towersLookup from '../../assets/photos/towers-lookup.jpg';
+
+// Order follows the Figma wall (36:559 → 36:572).
+const photos = [
+  { src: brickTrees, alt: 'Red brick apartment block behind bare street trees' },
+  { src: brickTanCorner, alt: 'Brick and tan stone apartment building beside a bare tree on a sunny sidewalk' },
+  { src: cornerWhite, alt: 'Pale corner apartment tower on a Manhattan intersection' },
+  { src: tallStreet, alt: 'Tall pale apartment building above parked cars and yellow cabs' },
+  { src: brownstone, alt: 'Brownstone walk-up with black fire escapes' },
+  { src: church, alt: 'Brick church facade with arched windows' },
+  { src: treesStreet, alt: 'Brick apartment buildings above a tree-lined street' },
+  { src: whiteTower, alt: 'White brick apartment tower above parked cars and bare trees' },
+  { src: brickVan, alt: 'Tan brick apartment building on an avenue with a white van parked in front' },
+  { src: towerStreet, alt: 'Tall brick tower rising above a busy street' },
+  { src: brickCorner, alt: 'Brick corner building above a crosswalk and yellow cabs' },
+  { src: towersLookup, alt: 'Looking up at brick and stone towers against a clear sky' },
+];
+---
+<section class="pb" aria-labelledby="pb-title">
+  <div class="container pb__inner">
+    <div class="pb__head">
+      <h2 id="pb-title" class="t-h2 text-forest" data-reveal>Buildings we’ve<br class="pb-br" /> worked on</h2>
+      <p class="t-body text-stone pb__intro" data-reveal>A few of the New York buildings our crews have restored.</p>
+    </div>
+    <ul role="list" class="pb__wall">
+      {photos.map((p) => (
+        <li class="photo pb__photo">
+          <Picture
+            src={p.src}
+            formats={['avif', 'webp']}
+            widths={[338, 616]}
+            sizes="(min-width: 1440px) 308px, (min-width: 768px) 23vw, calc(50vw - 26px)"
+            alt={p.alt}
+            loading="lazy"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pb { background: var(--bone); }
+  .pb__inner { display: flex; flex-direction: column; gap: 40px; padding-block: 96px; }
+  .pb__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .pb__intro { flex: 0 1 440px; }
+  .pb-br { display: none; }
+
+  .pb__wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .pb__photo { aspect-ratio: 308 / 206; }
+  .pb__photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  @media (max-width: 1199px) {
+    .pb__head { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .pb__intro { flex: none; max-width: 560px; }
+  }
+  @media (max-width: 767px) {
+    .pb__inner { gap: 24px; padding-block: 56px; }
+    .pb__head { gap: 8px; }
+    .pb-br { display: inline; }
+    .pb__wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .pb__photo { aspect-ratio: 169 / 113; }
+  }
+</style>

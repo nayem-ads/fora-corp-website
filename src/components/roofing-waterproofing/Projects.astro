@@ -1,0 +1,133 @@
+---
+// Figma V4 Roofing page: desktop 36:128 "Projects". Mobile: swipe row with position bars (home Recent work 30:2 pattern).
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import cabrini from '../../assets/photos/building-netted.jpg';
+import morris from '../../assets/photos/workers-green-membrane.jpg';
+
+const projects = [
+  {
+    title: '282 Cabrini Boulevard', img: cabrini, pos: 'p-cabrini',
+    alt: 'Building at 282 Cabrini Boulevard wrapped in netting and scaffolding during restoration',
+    scope: [['Parapet construction and restoration', 'Exterior cladding installation', 'Exterior joint sealing and waterproofing'], ['Brick repointing', 'Stone work', 'Roofing work']],
+  },
+  {
+    title: '635 Morris Avenue', img: morris, pos: 'p-morris',
+    alt: 'FORA Corp crew on a suspended rig fixing a membrane to the brick wall at 635 Morris Avenue',
+    scope: [['Metal column and lintel installation', 'Structural welding', 'Brick laying and repointing'], ['Exterior joint sealing', 'Roofing work', 'Suspended scaffolding installation']],
+  },
+];
+---
+<section class="pj" aria-labelledby="pj-title">
+  <div class="container pj__inner">
+    <h2 id="pj-title" class="t-h2 text-forest" data-reveal>Projects with roofing work</h2>
+
+    <div class="pj__row" data-pj-row role="region" aria-label="Projects with roofing work">
+      {projects.map((p) => (
+        <article class="pj-card" data-reveal>
+          <div class:list={['pj-card__photo', p.pos]}>
+            <Picture
+              src={p.img}
+              formats={['avif', 'webp']}
+              widths={[300, 628, 900, 1256]}
+              sizes="(min-width: 1440px) 628px, (min-width: 768px) 45vw, 300px"
+              alt={p.alt}
+              loading="lazy"
+            />
+          </div>
+          <div class="pj-card__body">
+            <h3 class="t-h4">{p.title}</h3>
+            <div class="pj-card__list">
+              {p.scope.map((col) => (
+                <ul role="list">{col.map((s) => <li>{s}</li>)}</ul>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="pj__dots" aria-hidden="true" data-pj-dots>
+      {projects.map((_, i) => <span class:list={[i === 0 && 'is-on']} />)}
+    </div>
+
+    <a href="/projects/" class="btn btn--ghost pj__all">
+      <span class="btn__label">All projects<Icon name="arrow" /></span>
+    </a>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pj-row]').forEach((row) => {
+    const dots = row.parentElement?.querySelectorAll<HTMLElement>('[data-pj-dots] span') ?? [];
+    const cards = row.children;
+    const sync = () => {
+      const scrolls = row.scrollWidth > row.clientWidth + 1;
+      if (scrolls) row.setAttribute('tabindex', '0');
+      else row.removeAttribute('tabindex');
+      if (!scrolls || cards.length < 2) return;
+      const step = (cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft;
+      let i = Math.round(row.scrollLeft / step);
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 2) i = cards.length - 1;
+      dots.forEach((d, n) => d.classList.toggle('is-on', n === i));
+    };
+    let raf = 0;
+    row.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+</script>
+
+<style>
+  .pj { background: var(--white); }
+  .pj__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 48px; padding-block: 96px; }
+
+  .pj__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 100%; }
+  .pj-card { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .pj-card__photo { position: relative; aspect-ratio: 628 / 352; overflow: hidden; background: var(--mist); }
+  .pj-card__photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease-out; }
+  .p-cabrini :global(img) { object-position: 50% 37.2%; }
+  .p-morris :global(img) { object-position: 50% 85.1%; }
+  .pj-card:hover .pj-card__photo :global(img) { transform: scale(1.03); }
+  .pj-card__body { display: flex; flex-direction: column; gap: 12px; }
+  .pj-card h3 { color: var(--ink); }
+
+  .pj-card__list { display: flex; gap: 24px; }
+  .pj-card__list ul { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .pj-card__list li { position: relative; padding-left: 16px; color: var(--stone); font-size: 14px; line-height: 21px; }
+  .pj-card__list li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--leaf); }
+
+  .pj__all .btn__label { gap: 10px; padding-inline: 22px; }
+  .pj__all .btn__label :global(svg) { transition: transform 200ms ease; }
+  .pj__all:hover .btn__label :global(svg) { transform: translateX(3px); }
+
+  .pj__dots { display: none; }
+
+  @media (max-width: 1023px) {
+    .pj-card__list { flex-direction: column; gap: 8px; }
+  }
+  @media (max-width: 767px) {
+    .pj__inner { gap: 24px; padding-block: 56px; }
+    .pj__row {
+      display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+      width: auto; align-self: stretch; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .pj__row::-webkit-scrollbar { display: none; }
+    .pj__row:focus-visible { outline-offset: -2px; }
+    .pj-card { flex: 0 0 300px; gap: 16px; scroll-snap-align: start; }
+    .pj-card__photo { aspect-ratio: 300 / 220; }
+    .pj-card__body { gap: 10px; }
+
+    .pj__dots { display: flex; gap: 6px; }
+    .pj__dots span { width: 28px; height: 3px; background: var(--line); transition: background-color 200ms ease-out; }
+    .pj__dots span.is-on { background: var(--forest); }
+
+    .pj__all { display: flex; width: 100%; }
+    .pj__all .btn__label { flex: 1; justify-content: center; }
+  }
+  @media (hover: none) {
+    .pj-card:hover .pj-card__photo :global(img) { transform: none; }
+  }
+</style>

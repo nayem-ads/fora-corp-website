@@ -10,8 +10,9 @@ interface Props {
   description: string;
   noindex?: boolean;
   schema?: Record<string, unknown>[];
+  estimateHref?: string; // pages without the form point CTAs to /contact/#estimate
 }
-const { title, description, noindex = false, schema = [] } = Astro.props;
+const { title, description, noindex = false, schema = [], estimateHref = '#estimate' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.jpg', Astro.site).href;
 const business = {
@@ -52,10 +53,10 @@ const business = {
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <Header estimateHref={estimateHref} />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />
-    <StickyBar />
+    <StickyBar estimateHref={estimateHref} />
     <script>
       // One-time reveals for elements marked [data-reveal] (content stays visible without JS / reduced motion).
       const els = document.querySelectorAll('[data-reveal]');

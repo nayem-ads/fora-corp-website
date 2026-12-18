@@ -1,0 +1,52 @@
+---
+// Shared tile grid for "What the work covers" (35:86) and "Questions owners ask" (35:251).
+// Six tiles, three per row on desktop; 2 columns on tablet; a single compact column on mobile.
+interface Props {
+  id: string;
+  title: string;
+  items: { title: string; text: string }[];
+  tone: 'bone' | 'white';   // section background; tiles take the other colour
+}
+const { id, title, items, tone } = Astro.props;
+---
+<section class:list={['tiles', `tiles--${tone}`]} aria-labelledby={id}>
+  <div class="container tiles__inner">
+    <h2 id={id} class="t-h2 text-forest" data-reveal>{title}</h2>
+    <ul class="tiles__grid" role="list">
+      {items.map((t) => (
+        <li class="tile" data-reveal>
+          <span class="tile__mark" aria-hidden="true"></span>
+          <h3 class="t-h4 text-forest tile__title">{t.title}</h3>
+          <p class="tile__text">{t.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tiles { padding-block: 96px; }
+  .tiles--bone { background: var(--bone); }
+  .tiles--white { background: var(--white); }
+  .tiles__inner { display: flex; flex-direction: column; gap: 48px; }
+
+  .tiles__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+  .tile { display: flex; flex-direction: column; gap: 10px; padding: 28px 28px 30px; border-radius: var(--radius); }
+  .tiles--bone .tile { background: var(--white); }
+  .tiles--white .tile { background: var(--bone); }
+  .tile__mark { width: 8px; height: 8px; margin-bottom: 14px; background: var(--leaf); }
+  .tile__text { font-size: 16px; line-height: 25px; color: var(--ink); }
+
+  @media (max-width: 1023px) {
+    .tiles__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .tiles { padding-block: 56px; }
+    .tiles__inner { gap: 24px; }
+    .tiles__grid { grid-template-columns: 1fr; gap: 12px; }
+    .tile { display: grid; grid-template-columns: 8px minmax(0, 1fr); column-gap: 14px; row-gap: 6px; padding: 20px; }
+    .tile__mark { grid-row: 1; margin: 9px 0 0; }
+    .tile__title { grid-column: 2; font-size: 18px; line-height: 24px; }
+    .tile__text { grid-column: 2; font-size: 15px; line-height: 23px; }
+  }
+</style>

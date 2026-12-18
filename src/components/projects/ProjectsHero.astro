@@ -1,0 +1,91 @@
+---
+// Figma V4 Projects: desktop 36:383 "Photo / page hero". Mobile follows the home hero pattern (photo above, forest copy panel).
+import { Picture } from 'astro:assets';
+import Button from '../Button.astro';
+import heroPhoto from './photos/rig-aerial-street.jpg';
+---
+<section class="ph" data-hero aria-labelledby="ph-title">
+  <Picture
+    src={heroPhoto}
+    formats={['avif', 'webp']}
+    widths={[640, 960, 1280, 1920]}
+    sizes="100vw"
+    alt="FORA Corp crew on a suspended rig working down a brick facade above a Bronx street"
+    loading="eager"
+    fetchpriority="high"
+    class="ph__img"
+  />
+  <div class="ph__shade" aria-hidden="true"></div>
+
+  <div class="ph__copy container">
+    <nav class="ph__crumbs" aria-label="Breadcrumb">
+      <ol role="list">
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Projects</li>
+      </ol>
+    </nav>
+    <h1 id="ph-title" class="ph__title">Projects</h1>
+    <p class="ph__lead">A few of the New York buildings our crews have restored, with the scope of work on each.</p>
+    <div class="ph__actions">
+      <Button class="ph-cta" />
+      <Button kind="call" variant="ghost-light" class="ph-call" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .ph { position: relative; display: flex; align-items: center; min-height: 480px; overflow: hidden; background: var(--deep); color: var(--white); }
+  .ph :global(picture) { position: absolute; inset: 0; }
+  .ph :global(.ph__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .ph__shade {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(10, 26, 15, 0.88) 0%, rgba(10, 26, 15, 0.55) 45%, rgba(10, 26, 15, 0.08) 85%);
+  }
+
+  .ph__copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding-block: 64px; }
+
+  .ph__crumbs ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; font-size: 14px; line-height: 21px; }
+  .ph__crumbs li { display: flex; }
+  .ph__crumbs li + li::before { content: '/'; padding-inline: 8px; opacity: 0.8; }
+  .ph__crumbs a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 160ms ease; }
+  .ph__crumbs a:hover { text-decoration-color: currentColor; }
+  .ph__crumbs a:focus-visible { outline-color: var(--white); }
+
+  .ph__title { font-size: 60px; line-height: 64px; font-weight: 600; letter-spacing: -0.025em; }
+  .ph__lead { max-width: 640px; font-size: 20px; line-height: 31px; }
+
+  .ph__actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 10px; }
+  .ph__actions :global(.ph-cta) { background: var(--leaf); color: var(--ink); }
+  .ph__actions :global(.ph-cta:hover) { background: #7cb02a; }
+  .ph__actions :global(.ph-cta .btn__arrow) { background: var(--deep); color: var(--leaf); }
+  .ph__actions :global(.ph-call .btn__label) { padding-inline: 22px; }
+  .ph__actions :global(.btn:focus-visible) { outline-color: var(--white); }
+
+  /* Intro motion: copy rises in once on load (not the photo). */
+  .ph__copy > * { animation: ph-rise 640ms cubic-bezier(0.2, 0.7, 0.1, 1) backwards; }
+  .ph__crumbs { animation-delay: 60ms; }
+  .ph__title { animation-delay: 120ms; }
+  .ph__lead { animation-delay: 200ms; }
+  .ph__actions { animation-delay: 280ms; }
+  @keyframes ph-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .ph__copy > * { animation: none; } }
+
+  /* ---- Mobile: photo band, then forest copy panel (home 29:17 / 29:24 pattern) ---- */
+  @media (max-width: 767px) {
+    .ph { display: block; min-height: 0; background: var(--forest); }
+    .ph :global(picture) { position: relative; inset: auto; display: block; height: 240px; }
+    .ph :global(.ph__img) { position: relative; inset: auto; display: block; height: 240px; object-position: 30% 50%; }
+    .ph__shade {
+      inset: 120px 0 auto 0; height: 120px;
+      background: linear-gradient(180deg, rgba(10, 26, 15, 0) 0%, rgba(10, 26, 15, 0.6) 100%);
+    }
+    .ph__copy { gap: 12px; padding: 24px 20px 32px; background: var(--forest); }
+    .ph__title { font-size: 40px; line-height: 44px; letter-spacing: -0.02em; }
+    .ph__lead { font-size: 17px; line-height: 27px; }
+    .ph__actions { flex-direction: column; align-self: stretch; padding-top: 8px; }
+    .ph__actions :global(.btn) { display: flex; width: 100%; }
+    .ph__actions :global(.btn__label) { flex: 1; }
+    .ph__actions :global(.ph-call .btn__label) { justify-content: center; }
+    .ph__crumbs a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; }
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+// Figma V4 "Roofing and Waterproofing / Desktop" (36:2). Mobile layout designed from the home mobile frame (29:5).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/roofing-waterproofing/PageHero.astro';
+import Intro from '../components/roofing-waterproofing/Intro.astro';
+import Tiles from '../components/roofing-waterproofing/Tiles.astro';
+import Consultations from '../components/roofing-waterproofing/Consultations.astro';
+import Projects from '../components/roofing-waterproofing/Projects.astro';
+import Steps from '../components/roofing-waterproofing/Steps.astro';
+import Contact from '../components/home/Contact.astro';
+import { BOROUGHS } from '../data/site';
+
+const covers = [
+  { title: 'Roofing work', text: 'Roof repairs and roofing work on New York buildings.' },
+  { title: 'Waterproofing', text: 'Keeping water out of the roof, the walls and the joints between them.' },
+  { title: 'Parapet construction and restoration', text: 'The parapet is where the roof meets the wall. We restore it or rebuild it.' },
+  { title: 'Exterior joint sealing', text: 'Sealing the joints where water finds its way in.' },
+];
+
+const faqs = [
+  { title: 'Do you charge for an estimate?', text: 'No. Tell us about the building, we look at the exterior and price the work at no cost.' },
+  { title: 'Is the work under warranty?', text: 'Yes. We stand behind our work with a warranty. Ask for the terms with your estimate.' },
+  { title: 'Do you take emergency repairs?', text: 'Yes. When a facade, parapet or roof can’t wait, call the office on 718 785-7003.' },
+  { title: 'Where do you work?', text: 'All five New York City boroughs and Connecticut. Our office is in the Bronx.' },
+  { title: 'Are you licensed and insured?', text: '[NYC DOB licence no.] and [Insurance carrier]. Details to come from the client.' },
+  { title: 'Can you do the roof and the facade together?', text: 'Yes. We take on roofing by itself or as part of a larger facade and parapet job.' },
+];
+
+const pageUrl = new URL('/roofing-waterproofing/', Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Roofing and waterproofing', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Roofing and waterproofing',
+    serviceType: 'Roofing and waterproofing',
+    description: 'Roofing work and waterproofing, on its own or as part of a larger facade and parapet job: roof repairs, waterproofing, parapet construction and restoration, and exterior joint sealing.',
+    url: pageUrl,
+    provider: { '@id': new URL('/#business', Astro.site).href },
+    areaServed: BOROUGHS.map((b) => ({ '@type': b === 'Connecticut' ? 'State' : 'City', name: b === 'Connecticut' ? b : `${b}, NY` })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.title, acceptedAnswer: { '@type': 'Answer', text: f.text } })),
+  },
+];
+---
+<Base
+  title="Roofing and Waterproofing in New York City | FORA Corp"
+  description="Roofing work and waterproofing for New York buildings, on its own or with facade and parapet repairs. Free estimates, warranty on our work. Call 718 785-7003."
+  schema={schema}
+>
+  <PageHero />
+  <Intro />
+  <Tiles id="covers" title="What the work covers" items={covers} cols={2} tone="bone" />
+  <Consultations />
+  <Projects />
+  <Steps />
+  <Tiles id="faq" title="Questions owners ask" items={faqs} cols={3} tone="white" />
+  <Contact source="Roofing and waterproofing page" service="Roofing" />
+</Base>

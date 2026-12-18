@@ -1,0 +1,45 @@
+---
+// Figma V4 Facade Restoration: desktop 35:122 "Band" (FISP inspection call-out).
+import Button from '../Button.astro';
+---
+<section class="band bg-forest" aria-labelledby="band-title">
+  <div class="container band__row" data-reveal>
+    <div class="band__copy">
+      <h2 id="band-title" class="t-h3 band__title"><span>Has your facade inspection</span>{' '}<span>come back with repairs?</span></h2>
+      <p class="band__text">New York City buildings higher than six stories have their exterior walls inspected every five years. If your report lists unsafe conditions or a repair and maintenance program, send it with your request and we will price the work.</p>
+    </div>
+    <div class="band__actions">
+      <Button service="facade" class="band-cta" />
+      <Button kind="call" variant="ghost-light" class="band-call" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .band { padding-block: 72px; }
+  .band__row { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+  .band__copy { display: flex; flex-direction: column; gap: 14px; max-width: 700px; }
+  .band__title span { display: block; }
+  .band__text { font-size: 16px; line-height: 25px; }
+  .band__actions { display: flex; gap: 12px; flex: none; }
+  .band__actions :global(.band-cta) { background: var(--leaf); color: var(--ink); }
+  .band__actions :global(.band-cta:hover) { background: #7cb02a; }
+  .band__actions :global(.band-cta .btn__arrow) { background: var(--deep); color: var(--leaf); }
+  .band__actions :global(.band-call .btn__label) { padding-inline: 22px; }
+  .band__actions :global(.btn:focus-visible) { outline-color: var(--white); }
+
+  @media (max-width: 1199px) {
+    .band__row { flex-direction: column; align-items: flex-start; gap: 32px; }
+  }
+  @media (max-width: 767px) {
+    .band { padding-block: 48px; }
+    .band__row { gap: 24px; }
+    .band__copy { gap: 12px; }
+    .band__title span { display: inline; }
+    .band__text { font-size: 15px; line-height: 23px; }
+    .band__actions { flex-direction: column; align-self: stretch; }
+    .band__actions :global(.btn) { display: flex; width: 100%; }
+    .band__actions :global(.btn__label) { flex: 1; }
+    .band__actions :global(.band-call .btn__label) { justify-content: center; }
+  }
+</style>

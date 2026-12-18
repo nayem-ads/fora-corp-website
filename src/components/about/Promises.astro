@@ -1,0 +1,49 @@
+---
+// Figma V4 About: desktop 37:293 "Promises".
+const tiles = [
+  { title: 'Emergency service', href: '/emergency-service/', text: 'When a facade, parapet or roof can’t wait, call the office. We take emergency exterior repairs.' },
+  { title: 'Warranties', text: 'We stand behind our work with a warranty. Ask for the terms with your estimate.' },
+  { title: 'Free estimates', text: 'Tell us about the building. We look at the exterior and price the work at no cost.' },
+];
+---
+<section class="pr bg-bone" aria-labelledby="pr-title">
+  <div class="container pr__inner">
+    <h2 id="pr-title" class="t-h2 text-forest" data-reveal>What every job comes with</h2>
+    <ul class="tiles" role="list">
+      {tiles.map((t) => (
+        <li class="tile" data-reveal>
+          <span class="tile__mark" aria-hidden="true"></span>
+          <h3 class="t-h4 tile__title">{t.href ? <a href={t.href}>{t.title}</a> : t.title}</h3>
+          <p class="tile__text">{t.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pr { padding-block: 96px; }
+  .pr__inner { display: flex; flex-direction: column; gap: 48px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+  .tile { display: flex; flex-direction: column; gap: 10px; padding: 28px 28px 30px; background: var(--white); border-radius: var(--radius); }
+  .tile__mark { width: 8px; height: 8px; margin-bottom: 14px; background: var(--leaf); transition: width 300ms cubic-bezier(0.2, 0.7, 0.1, 1); }
+  .tile:hover .tile__mark { width: 32px; }
+  .tile__title { color: var(--forest); }
+  .tile__title a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1.5px; transition: text-decoration-color 160ms ease; }
+  .tile__title a:hover { text-decoration-color: currentColor; }
+  .tile__text { color: var(--ink); font-size: 16px; line-height: 25px; }
+
+  @media (prefers-reduced-motion: reduce) { .tile__mark { transition: none; } }
+
+  @media (max-width: 899px) {
+    .tiles { grid-template-columns: 1fr; gap: 12px; }
+  }
+  @media (max-width: 767px) {
+    .pr { padding-block: 56px; }
+    .pr__inner { gap: 24px; }
+    .tile { gap: 8px; padding: 22px 20px 24px; }
+    .tile__mark { margin-bottom: 8px; }
+    .tile__text { font-size: 15px; line-height: 24px; }
+  }
+</style>

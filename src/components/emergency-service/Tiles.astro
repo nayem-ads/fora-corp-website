@@ -1,0 +1,55 @@
+---
+// Figma tile rows 37:65 "Call us when" (3 tiles, white on bone) and 37:85 "Have this ready" (4 tiles, bone on white).
+interface Props {
+  id: string;
+  heading: string;
+  items: { title: string; text: string }[];
+  tone: 'bone' | 'white';   // section background; tiles take the other one
+}
+const { id, heading, items, tone } = Astro.props;
+---
+<section class:list={['tiles', `tiles--${tone}`, `tiles--n${items.length}`]} aria-labelledby={id}>
+  <div class="container">
+    <h2 id={id} class="t-h2 text-forest" data-reveal>{heading}</h2>
+    <ul class="tiles__grid" role="list">
+      {items.map((it) => (
+        <li class="tile" data-reveal>
+          <span class="tile__mark" aria-hidden="true"></span>
+          <h3 class="tile__title">{it.title}</h3>
+          <p class="tile__text">{it.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tiles { padding-block: 96px; }
+  .tiles h2 { text-wrap: balance; }
+  .tiles--bone { background: var(--bone); }
+  .tiles--white { background: var(--white); }
+  .tiles__grid { display: grid; gap: 24px; margin: 48px 0 0; padding: 0; list-style: none; }
+  .tiles--n3 .tiles__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tiles--n4 .tiles__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .tile { display: flex; flex-direction: column; gap: 10px; padding: 28px 28px 30px; border-radius: var(--radius); }
+  .tiles--bone .tile { background: var(--white); }
+  .tiles--white .tile { background: var(--bone); }
+  .tile__mark { width: 8px; height: 8px; margin-bottom: 14px; background: var(--leaf); }
+  .tile__title { color: var(--forest); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.005em; }
+  .tile__text { font-size: 16px; line-height: 25px; }
+
+  @media (max-width: 1199px) { .tiles--n4 .tiles__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) {
+    .tiles { padding-block: 56px; }
+    .tiles__grid { margin-top: 28px; gap: 12px; }
+    .tiles--n3 .tiles__grid { grid-template-columns: 1fr; }
+    .tiles--n3 .tile { padding: 20px 20px 22px; gap: 8px; }
+    .tiles--n4 .tiles__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tiles--n4 .tile { padding: 18px 16px 20px; gap: 6px; }
+    .tiles--n4 .tile__title { font-size: 17px; line-height: 22px; }
+    .tiles--n4 .tile__text { font-size: 14px; line-height: 21px; }
+    .tile__title { font-size: 18px; line-height: 24px; }
+    .tile__text { font-size: 15px; line-height: 23px; }
+  }
+</style>

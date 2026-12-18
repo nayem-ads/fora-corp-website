@@ -1,0 +1,98 @@
+---
+// Figma V4 Facade Restoration: desktop 35:50 "Intro". Mobile follows the home About mobile layout (29:56).
+import { Picture } from 'astro:assets';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { SITE } from '../../data/site';
+import photo from '../../assets/photos/worker-mask-drill.jpg';
+
+const points = ['Free estimate on every job', 'Warranty on our work', `Emergency repairs: call ${SITE.phone}`];
+---
+<section class="intro" aria-labelledby="intro-title">
+  <div class="container intro__row">
+    <figure class="intro__photo" data-reveal>
+      <Picture
+        src={photo}
+        formats={['avif', 'webp']}
+        widths={[360, 520, 720, 1040]}
+        sizes="(min-width: 1440px) 520px, (min-width: 768px) 40vw, 100vw"
+        alt="FORA Corp worker in a hard hat and respirator grinding out a brick joint at 282 Cabrini Boulevard"
+        loading="lazy"
+        class="intro__img"
+      />
+      <figcaption class="intro__caption">
+        <span class="intro__caption-k">On site</span>
+        <span class="intro__caption-v">282 Cabrini Boulevard</span>
+      </figcaption>
+    </figure>
+
+    <div class="intro__copy" data-reveal>
+      <h2 id="intro-title" class="t-h2 text-forest intro__title">
+        <span>Repairs that start where</span>{' '}<span>the water gets in.</span>
+      </h2>
+      <p class="t-lead">We repoint brick, rebuild parapets, replace lintels, restore stone and seal exterior joints.</p>
+      <p class="t-body">Facade trouble usually starts small: a cracked mortar joint, a rusting lintel, a loose stone. Water gets in and the damage spreads from there. We find where it starts, repair it and close the wall back up.</p>
+      <ul class="intro__list" role="list">
+        {points.map((p) => <li>{p}</li>)}
+      </ul>
+      <div class="intro__actions">
+        <Button service="facade" class="intro-cta" />
+        <a class="intro__call" href={SITE.phoneHref} data-cta="call"><Icon name="phone" />Call {SITE.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro { background: var(--white); padding-block: 96px; }
+  .intro__row { display: grid; grid-template-columns: minmax(0, 520fr) minmax(0, 656fr); column-gap: clamp(40px, 7.2vw, 104px); align-items: center; }
+
+  .intro__photo { position: relative; aspect-ratio: 520 / 580; overflow: hidden; background: var(--mist); }
+  .intro__photo :global(picture) { position: absolute; inset: 0; }
+  .intro__photo :global(.intro__img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 19%; }
+  .intro__caption {
+    position: absolute; left: 0; bottom: 0; display: flex; flex-direction: column; gap: 2px;
+    padding: 14px 20px; background: var(--white); font-size: 14px; white-space: nowrap;
+  }
+  .intro__caption-k { color: var(--stone); line-height: 21px; }
+  .intro__caption-v { color: var(--ink); line-height: 20px; font-weight: 500; }
+
+  .intro__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; min-width: 0; }
+  .intro__title { text-wrap: balance; }
+  .intro__title span { display: block; }
+  .intro__list { display: flex; flex-direction: column; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .intro__list li { position: relative; padding-left: 16px; font-size: 14px; line-height: 21px; }
+  .intro__list li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--leaf); }
+
+  .intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding-top: 10px; }
+  .intro__call {
+    display: inline-flex; align-items: center; gap: 10px; color: var(--forest); font-size: 15px; line-height: 20px; font-weight: 600;
+    text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1.5px;
+    transition: text-decoration-color 160ms ease;
+  }
+  .intro__call:hover { text-decoration-color: currentColor; }
+
+  @media (max-width: 1199px) {
+    .intro__title span { display: inline; }
+  }
+  @media (max-width: 1023px) {
+    .intro__row { grid-template-columns: 1fr; row-gap: 40px; }
+    .intro__photo { aspect-ratio: auto; height: 440px; }
+    .intro__photo :global(.intro__img) { object-position: 50% 22%; }
+    .intro__copy { max-width: 680px; }
+  }
+  @media (max-width: 767px) {
+    .intro { padding-block: 40px 56px; }
+    .intro__row { grid-template-columns: 1fr; row-gap: 28px; }
+    .intro__photo { aspect-ratio: auto; height: 360px; }
+    .intro__photo :global(.intro__img) { object-position: 50% 18%; }
+    .intro__caption { padding: 12px 16px; }
+    .intro__copy { gap: 16px; }
+    .intro__copy .t-lead { font-size: 17px; line-height: 27px; }
+    .intro__list { margin-top: 8px; }
+    .intro__actions { flex-direction: column; align-items: stretch; align-self: stretch; gap: 16px; padding-top: 8px; }
+    .intro__actions :global(.intro-cta) { display: flex; width: 100%; }
+    .intro__actions :global(.intro-cta .btn__label) { flex: 1; }
+    .intro__call { align-self: flex-start; padding-block: 12px; margin-block: -12px; }
+  }
+</style>

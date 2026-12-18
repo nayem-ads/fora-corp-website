@@ -1,0 +1,65 @@
+---
+// Figma V4 Roofing page: desktop 36:110 "Consultations" (anchor #consultations from the home Services card).
+import { Picture } from 'astro:assets';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { SITE } from '../../data/site';
+import photo from '../../assets/photos/facade-grid-lookup.jpg';
+---
+<section id="consultations" class="cs bg-sage" aria-labelledby="cs-title">
+  <div class="container cs__row">
+    <div class="cs__copy" data-reveal>
+      <h2 id="cs-title" class="t-h2 text-forest">Restoration consultations</h2>
+      <p class="cs__lead">Not sure what the building needs? We look at the exterior and tell you what needs doing, and in what order.</p>
+      <p class="cs__body">Useful when you have a leak you can’t trace, an inspection report to act on, or a budget to plan over more than one season.</p>
+      <div class="cs__actions">
+        <Button service="consultation" class="cs-cta" />
+        <a class="cs__call" href={SITE.phoneHref} data-cta="call"><Icon name="phone" />Call {SITE.phone}</a>
+      </div>
+    </div>
+    <div class="cs__photo" data-reveal>
+      <Picture
+        src={photo}
+        formats={['avif', 'webp']}
+        widths={[360, 520, 720, 1040]}
+        sizes="(min-width: 1440px) 520px, (min-width: 1024px) 36vw, calc(100vw - 40px)"
+        alt="Looking up at the restored stone and glass facades of Manhattan loft buildings"
+        loading="lazy"
+        class="cs__img"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs { padding-block: 96px; }
+  .cs__row { display: grid; grid-template-columns: minmax(0, 656fr) minmax(0, 520fr); column-gap: clamp(40px, 7.2vw, 104px); align-items: center; }
+  .cs__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; min-width: 0; }
+  .cs__lead { font-size: 20px; line-height: 31px; }
+  .cs__body { font-size: 17px; line-height: 27px; }
+
+  .cs__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-top: 10px; }
+  .cs__call { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--forest); font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+  .cs__call :global(svg) { flex: none; }
+  .cs__call:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+
+  .cs__photo { position: relative; aspect-ratio: 520 / 380; overflow: hidden; background: var(--mist); }
+  .cs__photo :global(picture) { position: absolute; inset: 0; }
+  .cs__photo :global(.cs__img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+
+  @media (max-width: 1023px) {
+    .cs__row { grid-template-columns: 1fr; row-gap: 40px; }
+    .cs__photo { aspect-ratio: 16 / 9; }
+  }
+  @media (max-width: 767px) {
+    .cs { padding-block: 56px; }
+    .cs__row { row-gap: 28px; }
+    .cs__photo { order: -1; aspect-ratio: auto; height: 240px; }
+    .cs__copy { gap: 16px; }
+    .cs__lead { font-size: 18px; line-height: 28px; }
+    .cs__actions { flex-direction: column; align-items: stretch; align-self: stretch; gap: 16px; padding-top: 8px; }
+    .cs__actions :global(.cs-cta) { display: flex; width: 100%; }
+    .cs__actions :global(.cs-cta .btn__label) { flex: 1; }
+    .cs__call { align-self: flex-start; }
+  }
+</style>

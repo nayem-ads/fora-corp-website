@@ -6,6 +6,7 @@ import logo from '../assets/logo.png';
 import Icon from './Icon.astro';
 import Button from './Button.astro';
 import { NAV, SITE } from '../data/site';
+const { estimateHref = '#estimate' } = Astro.props as { estimateHref?: string };
 ---
 <div class="utility" role="note" aria-label="What we offer">
   <div class="utility__inner">
@@ -32,7 +33,7 @@ import { NAV, SITE } from '../data/site';
     </nav>
     <div class="actions">
       <a href={SITE.phoneHref} class="actions__phone">{SITE.phone}</a>
-      <Button />
+      <Button href={estimateHref} />
     </div>
     <div class="m-actions">
       <a href={SITE.phoneHref} class="icon-btn icon-btn--outline" aria-label={`Call ${SITE.phone}`}><Icon name="phone" /></a>
@@ -50,7 +51,7 @@ import { NAV, SITE } from '../data/site';
     <ul role="list" class="m-menu__list">{NAV.map((n) => <li><a href={n.href} class="m-menu__link">{n.label}</a></li>)}</ul>
   </nav>
   <div class="m-menu__ctas">
-    <Button block />
+    <Button block href={estimateHref} />
     <Button kind="call" variant="ghost" block />
   </div>
   <p class="t-small text-stone m-menu__meta">Emergency service · Free estimates · Warranties on our work</p>

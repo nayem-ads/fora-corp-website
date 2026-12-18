@@ -3,7 +3,7 @@
 import { Picture } from 'astro:assets';
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
-import { SITE } from '../../data/site';
+import { SITE, SERVICES } from '../../data/site';
 import facadePhoto from '../../assets/photos/rig-workers-brick.jpg';
 import roofPhoto from '../../assets/photos/roof-aerial.jpg';
 import consultPhoto from '../../assets/photos/facade-grid-lookup.jpg';
@@ -41,6 +41,7 @@ const services: Service[] = [
     photo: consultPhoto, alt: 'Looking up at a restored stone and glass facade in Manhattan',
   },
 ];
+const hrefOf = (id: Service['id']) => SERVICES.find((x) => x.id === id)?.href ?? '#services';
 const wide = services.filter((s) => s.layout === 'wide');
 const cards = services.filter((s) => s.layout === 'card');
 ---
@@ -74,7 +75,7 @@ const cards = services.filter((s) => s.layout === 'card');
           <div class="svc__body">
             <div class="svc__top">
               <div class="svc__text">
-                <h3 id={`svc-${s.id}`} class="svc__title">{s.title}</h3>
+                <h3 id={`svc-${s.id}`} class="svc__title"><a href={hrefOf(s.id)}>{s.title}</a></h3>
                 <p class="svc__desc">{s.text}</p>
               </div>
               {s.list && (
@@ -110,7 +111,7 @@ const cards = services.filter((s) => s.layout === 'card');
             </div>
             <div class="svc__body">
               <div class="svc__text">
-                <h3 id={`svc-${s.id}`} class="svc__title">{s.title}</h3>
+                <h3 id={`svc-${s.id}`} class="svc__title"><a href={hrefOf(s.id)}>{s.title}</a></h3>
                 <p class="svc__desc">{s.text}</p>
               </div>
               <div class="svc__actions">
@@ -144,6 +145,8 @@ const cards = services.filter((s) => s.layout === 'card');
   .svc__placeholder-title { color: var(--forest); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.005em; }
 
   .svc__title { color: var(--forest); font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.015em; }
+  .svc__title a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; text-decoration-thickness: 2px; transition: text-decoration-color 160ms ease; }
+  .svc__title a:hover { text-decoration-color: currentColor; }
   .svc__desc { font-size: 17px; line-height: 27px; }
   .svc__text { display: flex; flex-direction: column; gap: 16px; }
 

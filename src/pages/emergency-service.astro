@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/emergency-service/PageHero.astro';
+import CallFirst from '../components/emergency-service/CallFirst.astro';
+import Tiles from '../components/emergency-service/Tiles.astro';
+import Band from '../components/emergency-service/Band.astro';
+import Contact from '../components/home/Contact.astro';
+import { BOROUGHS } from '../data/site';
+
+const site = Astro.site!;
+const pageUrl = new URL('/emergency-service/', site).href;
+
+const callWhen = [
+  { title: 'Something has come loose', text: 'Brick, stone or part of a facade is loose, or has already fallen.' },
+  { title: 'A parapet is cracked or leaning', text: 'Parapets sit at the edge of the roof, above the sidewalk. Do not wait on one that has moved.' },
+  { title: 'Water is coming in', text: 'A roof or an exterior wall is letting water into the building.' },
+];
+const haveReady = [
+  { title: 'The building address', text: 'And the borough or town.' },
+  { title: 'What you can see', text: 'Where on the building it is, how big, and whether anything has fallen.' },
+  { title: 'Photos, if it is safe', text: 'Take them from the ground or from inside. Do not go out onto the roof edge.' },
+  { title: 'Who can give access', text: 'A name and number for the roof and the building.' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', site).href },
+      { '@type': 'ListItem', position: 2, name: 'Emergency service', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Emergency exterior repairs',
+    serviceType: 'Emergency exterior building repair',
+    description: 'Emergency repairs for loose brick or stone, cracked or leaning parapets and water coming in through a roof or exterior wall.',
+    url: pageUrl,
+    provider: { '@id': new URL('/#business', site).href },
+    areaServed: BOROUGHS.map((b) => ({ '@type': b === 'Connecticut' ? 'State' : 'City', name: b === 'Connecticut' ? b : `${b}, NY` })),
+  },
+];
+---
+<Base
+  title="Emergency Exterior Repairs in NYC | FORA Corp"
+  description="When a facade, parapet or roof can’t wait, call FORA Corp at 718 785-7003. Emergency exterior repairs in all five boroughs of New York City and Connecticut."
+  schema={schema}
+>
+  <PageHero />
+  <CallFirst />
+  <Tiles id="when-title" heading="Call us when" items={callWhen} tone="bone" />
+  <Tiles id="ready-title" heading="Have this ready when you call" items={haveReady} tone="white" />
+  <Band />
+  <Contact source="Emergency service page" />
+</Base>

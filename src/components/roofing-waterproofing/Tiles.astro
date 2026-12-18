@@ -1,0 +1,54 @@
+---
+// Figma V4 Roofing page tile grids: 36:84 "What the work covers" (2 cols, white tiles on bone)
+// and 36:218 "Questions owners ask" (3 cols, bone tiles on white). Mobile: single column, tighter tiles.
+interface Props {
+  id: string;
+  title: string;
+  items: { title: string; text: string }[];
+  cols: 2 | 3;
+  tone: 'bone' | 'white';   // section background; tiles take the other one
+}
+const { id, title, items, cols, tone } = Astro.props;
+---
+<section class:list={['tiles', `tiles--${tone}`, `tiles--c${cols}`]} aria-labelledby={`${id}-title`}>
+  <div class="container">
+    <h2 id={`${id}-title`} class="t-h2 text-forest" data-reveal>{title}</h2>
+    <ul class="tiles__grid" role="list">
+      {items.map((it) => (
+        <li class="tile" data-reveal>
+          <span class="tile__mark" aria-hidden="true"></span>
+          <h3 class="tile__title">{it.title}</h3>
+          <p class="tile__text">{it.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tiles { padding-block: 96px; }
+  .tiles--bone { background: var(--bone); }
+  .tiles--white { background: var(--white); }
+  .tiles__grid { display: grid; gap: 24px; margin-top: 48px; }
+  .tiles--c2 .tiles__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles--c3 .tiles__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .tile { display: flex; flex-direction: column; gap: 10px; padding: 28px 28px 30px; border-radius: var(--radius); }
+  .tiles--bone .tile { background: var(--white); }
+  .tiles--white .tile { background: var(--bone); }
+  .tile__mark { width: 8px; height: 8px; margin-bottom: 14px; background: var(--leaf); }
+  .tile__title { color: var(--forest); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.005em; }
+  .tile__text { font-size: 16px; line-height: 25px; }
+
+  @media (max-width: 1023px) {
+    .tiles--c3 .tiles__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .tiles { padding-block: 56px; }
+    .tiles__grid { margin-top: 24px; gap: 12px; }
+    .tiles--c2 .tiles__grid, .tiles--c3 .tiles__grid { grid-template-columns: 1fr; }
+    .tile { gap: 8px; padding: 22px 22px 24px; }
+    .tile__mark { margin-bottom: 8px; }
+    .tile__title { font-size: 18px; line-height: 24px; }
+  }
+</style>

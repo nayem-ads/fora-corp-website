@@ -1,0 +1,132 @@
+---
+// Figma V4 Facade Restoration: desktop 35:137 "Projects". Mobile: swipe row, same pattern as home Recent work (30:2).
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import lexington from '../../assets/photos/rig-workers-brick.jpg';
+import cabrini from '../../assets/photos/building-netted.jpg';
+import third from '../../assets/photos/worker-rooftop-aerial.jpg';
+
+const projects = [
+  {
+    title: '288 Lexington Avenue', img: lexington, pos: 'p-lex',
+    alt: 'Two FORA workers on a suspended scaffold at the brick facade of 288 Lexington Avenue',
+    scope: ['Lintel installation', 'Demolition work', 'Exterior joint sealing and waterproofing', 'Brick repointing', 'Cleaning of the stone elements framing the windows', 'Suspended scaffolding installation'],
+  },
+  {
+    title: '282 Cabrini Boulevard', img: cabrini, pos: 'p-cab',
+    alt: 'Building at 282 Cabrini Boulevard wrapped in netting and scaffolding during facade work',
+    scope: ['Parapet construction and restoration', 'Exterior cladding installation', 'Exterior joint sealing and waterproofing', 'Brick repointing', 'Stone work', 'Roofing work'],
+  },
+  {
+    title: '556 Third Avenue', img: third, pos: 'p-third',
+    alt: 'Workers in helmets on a balcony high above the street at 556 Third Avenue',
+    scope: ['Balcony restoration, including repair of the balcony floors', 'Demolition work', 'Exterior painting and joint sealing', 'Formwork for rebuilding the balcony fronts', 'Suspended scaffolding installation'],
+  },
+];
+---
+<section class="fp" aria-labelledby="fp-title">
+  <div class="container fp__inner">
+    <h2 id="fp-title" class="t-h2 text-forest" data-reveal>Facade projects</h2>
+
+    <div class="fp-row" data-fp-row role="region" aria-label="Facade projects">
+      {projects.map((p) => (
+        <article class="fp-card" data-reveal>
+          <div class:list={['fp-card__photo', p.pos]}>
+            <Picture
+              src={p.img}
+              formats={['avif', 'webp']}
+              widths={[300, 410, 600, 820]}
+              sizes="(min-width: 1440px) 410px, (min-width: 768px) 30vw, 280px"
+              alt={p.alt}
+              loading="lazy"
+            />
+          </div>
+          <div class="fp-card__body">
+            <h3 class="t-h4">{p.title}</h3>
+            <ul role="list" class="fp-list">
+              {p.scope.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="fp-dots" aria-hidden="true" data-fp-dots>
+      {projects.map((_, i) => <span class:list={[i === 0 && 'is-on']} />)}
+    </div>
+
+    <a href="/projects/" class="btn btn--ghost fp__all">
+      <span class="btn__label">All projects<Icon name="arrow" /></span>
+    </a>
+  </div>
+</section>
+
+<script>
+  // Mobile swipe row: keep the position bars in sync; focusable only when it scrolls.
+  document.querySelectorAll<HTMLElement>('[data-fp-row]').forEach((row) => {
+    const dots = row.parentElement?.querySelectorAll<HTMLElement>('[data-fp-dots] span') ?? [];
+    const cards = row.children;
+    const sync = () => {
+      const scrolls = row.scrollWidth > row.clientWidth + 1;
+      if (scrolls) row.setAttribute('tabindex', '0');
+      else row.removeAttribute('tabindex');
+      if (!scrolls || cards.length < 2) return;
+      const step = (cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft;
+      let i = Math.round(row.scrollLeft / step);
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 2) i = cards.length - 1;
+      dots.forEach((d, n) => d.classList.toggle('is-on', n === i));
+    };
+    let raf = 0;
+    row.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+</script>
+
+<style>
+  .fp { background: var(--white); }
+  .fp__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 48px; padding-block: 96px; }
+
+  .fp-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; }
+  .fp-card { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .fp-card__photo { position: relative; aspect-ratio: 410 / 287; overflow: hidden; background: var(--mist); }
+  .fp-card__photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease-out; }
+  .fp-card:hover .fp-card__photo :global(img) { transform: scale(1.03); }
+  .p-lex :global(img) { object-position: 50% 68%; }
+  .p-cab :global(img) { object-position: 50% 35%; }
+  .p-third :global(img) { object-position: 50% 91%; }
+  .fp-card__body { display: flex; flex-direction: column; gap: 12px; }
+  .fp-card h3 { color: var(--ink); }
+
+  .fp-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 21px; color: var(--stone); }
+  .fp-list li { position: relative; padding-left: 16px; }
+  .fp-list li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--leaf); }
+
+  .fp__all .btn__label { gap: 10px; padding-inline: 22px; }
+  .fp-dots { display: none; }
+
+  @media (max-width: 767px) {
+    .fp__inner { gap: 24px; padding-block: 56px; }
+    .fp-row {
+      display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+      width: auto; align-self: stretch; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .fp-row::-webkit-scrollbar { display: none; }
+    .fp-row:focus-visible { outline-offset: -2px; }
+    .fp-card { flex: 0 0 280px; gap: 16px; scroll-snap-align: start; }
+    .fp-card__photo { aspect-ratio: 280 / 210; }
+    .fp-card__body { gap: 10px; }
+
+    .fp-dots { display: flex; gap: 6px; }
+    .fp-dots span { width: 28px; height: 3px; background: var(--line); transition: background-color 200ms ease-out; }
+    .fp-dots span.is-on { background: var(--forest); }
+
+    .fp__all { display: flex; width: 100%; }
+    .fp__all .btn__label { flex: 1; justify-content: center; }
+  }
+  @media (hover: none) {
+    .fp-card:hover .fp-card__photo :global(img) { transform: none; }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+// Figma 37:48 "Call first": copy + forest "Emergency line" card (37:54).
+import CallButton from './CallButton.astro';
+import { SITE } from '../../data/site';
+---
+<section class="cf" aria-labelledby="cf-title">
+  <div class="container cf__row">
+    <div class="cf__copy" data-reveal>
+      <h2 id="cf-title" class="t-h2 text-forest">Call the office first.</h2>
+      <p class="t-lead">When something on the outside of the building can’t wait, the phone is faster than a form.</p>
+      <p class="t-body">Tell us the address and what you are seeing. We take emergency exterior repairs in all five boroughs and Connecticut.</p>
+    </div>
+    <div class="line" data-reveal>
+      <p class="t-label">Emergency line</p>
+      <a class="line__number" href={SITE.phoneHref} data-cta="call">{SITE.phone}</a>
+      <p class="line__note">[Emergency hours and response time to come]</p>
+      <CallButton block class="line__btn" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cf { background: var(--white); padding-block: 96px; }
+  .cf__row { display: flex; align-items: center; gap: 104px; }
+  .cf__copy { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+
+  .line {
+    flex: none; width: 520px; display: flex; flex-direction: column; gap: 12px; padding: 40px;
+    background: var(--forest); color: var(--white); border-radius: var(--radius);
+  }
+  .line__number {
+    font-size: 56px; line-height: 58px; font-weight: 600; letter-spacing: -0.025em; white-space: nowrap;
+    text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; text-decoration-thickness: 2px;
+    transition: text-decoration-color 160ms ease;
+  }
+  .line__number:hover { text-decoration-color: var(--leaf); }
+  .line__number:focus-visible { outline-color: var(--white); }
+  .line__note { font-size: 16px; line-height: 25px; }
+  .line :global(.line__btn) { margin-top: 20px; }
+  .line :global(.line__btn:focus-visible) { outline-color: var(--white); }
+
+  @media (max-width: 1199px) { .cf__row { gap: 56px; } .line { width: 460px; } }
+  @media (max-width: 1023px) {
+    .cf__row { flex-direction: column; align-items: stretch; gap: 40px; }
+    .line { width: 100%; max-width: 640px; }
+  }
+  @media (max-width: 767px) {
+    .cf { padding-block: 56px; }
+    .cf__copy { gap: 16px; }
+    .cf__copy .t-lead { font-size: 17px; line-height: 27px; }
+    .cf__row { gap: 32px; }
+    .line { gap: 8px; padding: 28px 24px 24px; }
+    .line__number { font-size: 40px; line-height: 44px; letter-spacing: -0.02em; }
+    .line__note { font-size: 14px; line-height: 21px; }
+    .line :global(.line__btn) { margin-top: 12px; }
+  }
+</style>

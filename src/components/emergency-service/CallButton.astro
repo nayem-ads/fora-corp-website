@@ -1,0 +1,20 @@
+---
+// Figma "Button / leaf" (37:38, 37:59): leaf label + deep block with a leaf phone icon. Dials SITE.phoneHref.
+import Icon from '../Icon.astro';
+import { SITE } from '../../data/site';
+interface Props { block?: boolean; class?: string }
+const { block = false, class: cls } = Astro.props;
+---
+<a href={SITE.phoneHref} class:list={['btn', 'call-leaf', block && 'btn--block', cls]} data-cta="call">
+  <span class="btn__label">Call {SITE.phone}</span>
+  <span class="btn__arrow call-leaf__icon" aria-hidden="true"><Icon name="phone" /></span>
+</a>
+
+<style>
+  .call-leaf { background: var(--leaf); color: var(--ink); justify-content: space-between; }
+  .call-leaf:hover { background: #7cb02a; }
+  .call-leaf__icon { background: var(--deep); color: var(--leaf); }
+  .call-leaf__icon :global(svg) { transition: transform 200ms ease; }
+  .call-leaf:hover .call-leaf__icon :global(svg) { transform: rotate(-12deg); }
+  @media (prefers-reduced-motion: reduce) { .call-leaf:hover .call-leaf__icon :global(svg) { transform: none; } }
+</style>
