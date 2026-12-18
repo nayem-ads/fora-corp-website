@@ -1,0 +1,18 @@
+---
+// Hidden FormSubmit control fields. Include inside every <form data-estimate-form>.
+interface Props { source: string }
+const { source } = Astro.props;
+const next = new URL('/thank-you/', Astro.site).href;
+---
+<input type="hidden" name="_subject" value={`New estimate request — ${source}`} />
+<input type="hidden" name="_template" value="table" />
+<input type="hidden" name="_captcha" value="false" />
+<input type="hidden" name="_next" value={next} data-next />
+<input type="hidden" name="Form" value={source} />
+<!-- Honeypot: real people never see or fill this -->
+<div class="hp" aria-hidden="true">
+  <label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
+</div>
+<style>
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+</style>

@@ -1,0 +1,26 @@
+---
+// Figma "Button / primary": forest label + 52px leaf arrow block.
+// variant: primary | ghost (forest outline, on light) | ghost-light (white outline, on dark)
+// kind: estimate (→ #estimate, arrow block) | call (tel:, phone icon) | link
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  variant?: 'primary' | 'ghost' | 'ghost-light';
+  kind?: 'estimate' | 'call' | 'link';
+  href?: string;
+  label?: string;
+  service?: string;   // preselects the service in the estimate form (data-service)
+  block?: boolean;
+  arrow?: boolean;
+  class?: string;
+}
+const { variant = 'primary', kind = 'estimate', href, label, service, block = false, arrow, class: cls } = Astro.props;
+const finalHref = href ?? (kind === 'call' ? SITE.phoneHref : kind === 'estimate' ? '#estimate' : '#');
+const finalLabel = label ?? (kind === 'call' ? `Call ${SITE.phone}` : 'Request a free estimate');
+const showArrow = arrow ?? kind !== 'call';
+---
+<a href={finalHref} class:list={['btn', `btn--${variant}`, kind === 'call' && 'btn--icon', block && 'btn--block', cls]} data-cta={kind} data-service={service}>
+  <span class="btn__label">{kind === 'call' && <Icon name="phone" />}{finalLabel}</span>
+  {showArrow && <span class="btn__arrow" aria-hidden="true"><Icon name="arrow" /></span>}
+</a>

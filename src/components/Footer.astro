@@ -1,0 +1,88 @@
+---
+// Figma: Footer 23:98 (desktop) / 30:311 (mobile)
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { SITE, SERVICES, BOROUGHS, NAV } from '../data/site';
+const company = NAV.filter((n) => n.label !== 'Services');
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__company">
+        <Image src={logo} alt={`${SITE.name} — ${SITE.tagline}`} width={290} height={144} loading="lazy" class="footer__logo" />
+        <p class="t-small text-stone">{SITE.summary}</p>
+        <address class="t-small footer__contact">
+          <span>{SITE.address.full}</span>
+          <a href={SITE.phoneHref}>{SITE.phone}</a>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </address>
+      </div>
+      <div class="footer__links">
+        <nav class="footer__col" aria-label="Services">
+          <p class="t-label">Services</p>
+          <ul role="list">{SERVICES.map((s) => <li><a href="/#services">{s.label}</a></li>)}</ul>
+        </nav>
+        <nav class="footer__col" aria-label="Company">
+          <p class="t-label">Company</p>
+          <ul role="list">{company.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        </nav>
+        <div class="footer__col">
+          <p class="t-label">Service area</p>
+          <ul role="list">{BOROUGHS.map((b) => <li>{b}</li>)}</ul>
+        </div>
+        <div class="footer__col">
+          <p class="t-label">Follow</p>
+          <ul role="list">{SITE.social.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__promises t-label">
+        <span>Emergency service</span><span class="footer__div" aria-hidden="true"></span>
+        <span>Free estimates</span><span class="footer__div" aria-hidden="true"></span>
+        <span>Warranties<span class="d-only"> on our work</span></span>
+      </p>
+      <p class="t-small text-stone footer__legal">
+        <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
+        <span class="footer__legal-links"><a href="#">[Privacy policy]</a><a href="#">[Terms]</a></span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--bone); padding-block: 72px 36px; }
+  .footer__top { display: flex; justify-content: space-between; gap: 48px; }
+  .footer__company { display: flex; flex-direction: column; gap: 20px; width: 360px; flex: none; }
+  .footer :global(.footer__logo) { width: 145px; height: 72px; object-fit: contain; object-position: left center; }
+  .footer__contact { display: flex; flex-direction: column; gap: 4px; font-style: normal; color: var(--ink); }
+  .footer a:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+  .footer__links { display: flex; gap: 64px; }
+  .footer__col .t-label { margin-bottom: 24px; color: var(--ink); }
+  .footer__col ul { display: grid; gap: 10px; font-size: 14px; line-height: 21px; color: var(--stone); white-space: nowrap; }
+  .footer__bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .footer__promises { display: flex; align-items: center; gap: 18px; color: var(--forest); }
+  .footer__div { width: 1px; height: 12px; background: var(--line); }
+  .footer__legal { display: flex; gap: 24px; }
+  .footer__legal-links { display: flex; gap: 24px; }
+
+  @media (max-width: 1180px) {
+    .footer__top { flex-direction: column; }
+    .footer__links { flex-wrap: wrap; gap: 40px 56px; }
+  }
+  @media (max-width: 767px) {
+    .footer { padding-block: 48px 28px; }
+    .footer__company { width: 100%; gap: 16px; }
+    .footer :global(.footer__logo) { width: 121px; height: 60px; }
+    .footer__top { gap: 36px; }
+    .footer__links { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+    .footer__col .t-label { margin-bottom: 10px; }
+    .footer__col ul { white-space: normal; }
+    .footer__bottom { flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 36px; padding-top: 20px; }
+    .footer__promises { gap: 8px; flex-wrap: wrap; }
+    .footer__div { height: 12px; background: var(--forest); }
+    .footer__legal { flex-direction: column; gap: 0; }
+    .footer__legal-links { gap: 12px; }
+    .d-only { display: none; }
+  }
+</style>

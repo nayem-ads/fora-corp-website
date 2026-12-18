@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Thanks, we got your request | FORA Corp" description="Your estimate request reached FORA Corp. Our office will call you back to arrange a look at the building. For emergency repairs, call the office now." noindex>
+  <section class="msg bg-bone"><div class="container msg__in">
+    <p class="t-label text-forest">Request received</p>
+    <h1 class="t-display">Thank you. We'll be in touch shortly.</h1>
+    <p class="t-lead msg__lead">Our office will call you back to arrange a look at the building. For emergency repairs, call {SITE.phone} now.</p>
+    <div class="msg__ctas"><Button kind="call" variant="primary" /><Button kind="link" href="/" label="Back to home" variant="ghost" /></div>
+  </div></section>
+</Base>
+<style>
+  .msg { padding-block: clamp(80px, 10vw, 160px); }
+  .msg__in { display: flex; flex-direction: column; gap: 24px; }
+  .msg__in > * { max-width: 820px; }
+  .msg__ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  @media (max-width: 767px) { .msg__ctas > :global(*) { width: 100%; } }
+</style>
