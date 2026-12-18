@@ -1,0 +1,76 @@
+---
+// Figma V4 35:416 "Page hero" (desktop only; mobile follows home hero 29:17: media on top, forest copy below).
+import Button from '../Button.astro';
+---
+<section class="ph" data-hero aria-labelledby="ph-title">
+  <div class="ph__copy">
+    <nav class="ph__crumbs" aria-label="Breadcrumb">
+      <ol role="list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><span aria-current="page">Parking garage restoration</span></li>
+      </ol>
+    </nav>
+    <h1 id="ph-title" class="ph__title"><span>Parking garage</span> <span>restoration</span></h1>
+    <p class="ph__lead">A garage carries traffic, water and salt every day. We handle the structural repairs and waterproofing that keep it in service.</p>
+    <div class="ph__actions">
+      <Button service="garage" class="ph-cta" />
+      <Button kind="call" variant="ghost-light" class="ph-call" />
+    </div>
+  </div>
+  <div class="ph__media placeholder" role="img" aria-label="Photo to come: parking garage restoration">
+    <span class="ph__ph-title">Photo to come</span>
+    <span>Parking garage restoration</span>
+  </div>
+</section>
+
+<style>
+  .ph { display: flex; align-items: stretch; min-height: 480px; background: var(--forest); color: var(--white); }
+  .ph__copy {
+    flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px;
+    padding-block: 77px 76px;
+    padding-left: max(var(--gutter), calc((100% - var(--content-max)) / 2));
+    padding-right: 48px;
+  }
+  .ph__crumbs ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 21px; }
+  .ph__crumbs li + li::before { content: '/'; padding-inline: 8px; }
+  .ph__crumbs a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 160ms ease; }
+  .ph__crumbs a:hover { text-decoration-color: currentColor; }
+  .ph__crumbs a:focus-visible { outline-color: var(--white); }
+
+  .ph__title { font-size: 60px; line-height: 64px; font-weight: 600; letter-spacing: -0.025em; }
+  .ph__title span { display: block; }
+  .ph__lead { max-width: 640px; font-size: 20px; line-height: 31px; }
+
+  .ph__actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 10px; }
+  .ph__actions :global(.ph-cta.btn--primary) { background: var(--leaf); color: var(--ink); }
+  .ph__actions :global(.ph-cta.btn--primary:hover) { background: #95cc3f; }
+  .ph__actions :global(.ph-cta .btn__arrow) { background: var(--deep); color: var(--leaf); }
+  .ph__actions :global(.ph-call .btn__label) { padding-inline: 22px; }
+  .ph__actions :global(.btn:focus-visible) { outline-color: var(--white); }
+
+  /* Placeholder slot (35:417) until the client supplies a garage photo */
+  .ph__media { flex: 0 0 min(600px, 41.667%); gap: 6px; white-space: nowrap; }
+  .ph__ph-title { color: var(--forest); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.005em; }
+
+  /* Tablet: media on top, copy below (as the home hero) */
+  @media (max-width: 1023px) {
+    .ph { flex-direction: column; min-height: 0; }
+    .ph__media { order: -1; flex: none; height: 300px; }
+    .ph__copy { padding: 56px var(--gutter) 64px; }
+  }
+
+  /* Mobile (pattern of home hero 29:17) */
+  @media (max-width: 767px) {
+    .ph__media { height: 240px; }
+    .ph__copy { gap: 0; padding: 24px 20px 32px; }
+    .ph__crumbs ol { font-size: 13px; line-height: 20px; }
+    .ph__crumbs a { display: inline-flex; align-items: center; min-height: 24px; }
+    .ph__title { margin-top: 12px; font-size: 33px; line-height: 38px; letter-spacing: -0.02em; }
+    .ph__lead { margin-top: 16px; font-size: 17px; line-height: 27px; }
+    .ph__actions { flex-direction: column; align-self: stretch; gap: 12px; margin-top: 16px; padding-top: 8px; }
+    .ph__actions :global(.btn) { display: flex; width: 100%; }
+    .ph__actions :global(.btn__label) { flex: 1; }
+    .ph__actions :global(.ph-call .btn__label) { justify-content: center; }
+  }
+</style>

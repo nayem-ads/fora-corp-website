@@ -1,0 +1,46 @@
+---
+// Figma V4 35:543 "How a job runs"
+const steps = [
+  { title: 'Tell us about the building', text: 'Call the office or send the form with the address and what you are seeing.' },
+  { title: 'We look at the exterior', text: 'We come out, look at the building and price the work. The estimate is free.' },
+  { title: 'Scope and terms in writing', text: 'A written estimate of the work, with the warranty terms.' },
+  { title: 'Our crew does the work', text: 'We set up access, including suspended scaffolding where the job needs it, and carry out the repairs.' },
+];
+---
+<section class="steps" aria-labelledby="steps-title">
+  <div class="container">
+    <h2 id="steps-title" class="t-h2 text-forest" data-reveal>How a job runs</h2>
+    <ol class="steps__list" role="list">
+      {steps.map((s, i) => (
+        <li class="step" data-reveal>
+          <span class="step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="step__title">{s.title}</h3>
+          <p class="step__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps { background: var(--bone); padding-block: 96px; }
+  .steps__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 48px 0 0; padding: 0; list-style: none; }
+  .step { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding-top: 20px; border-top: 2px solid var(--forest); }
+  .step__num { color: var(--forest); font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.015em; }
+  .step__title { color: var(--forest); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.005em; }
+  .step__text { font-size: 16px; line-height: 25px; }
+
+  @media (max-width: 1023px) {
+    .steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  }
+  /* Mobile: number in a left rail, copy beside it */
+  @media (max-width: 767px) {
+    .steps { padding-block: 56px; }
+    .steps__list { grid-template-columns: 1fr; gap: 0; margin-top: 24px; }
+    .step { grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; row-gap: 6px; padding: 18px 0 22px; border-top-width: 1px; border-top-color: var(--line); }
+    .step:first-child { border-top: 2px solid var(--forest); }
+    .step__num { grid-row: span 2; font-size: 24px; line-height: 30px; letter-spacing: -0.01em; margin-top: -3px; }
+    .step__title { font-size: 18px; line-height: 24px; }
+    .step__text { grid-column: 2; font-size: 15px; line-height: 23px; }
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+// Figma V4 35:387 "Parking Garage Restoration / Desktop". Mobile layout follows the home mobile frame (29:5) patterns.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/parking-garage-restoration/PageHero.astro';
+import Intro from '../components/parking-garage-restoration/Intro.astro';
+import Tiles from '../components/parking-garage-restoration/Tiles.astro';
+import Band from '../components/parking-garage-restoration/Band.astro';
+import Projects from '../components/parking-garage-restoration/Projects.astro';
+import Steps from '../components/parking-garage-restoration/Steps.astro';
+import Contact from '../components/home/Contact.astro';
+import { SITE, BOROUGHS } from '../data/site';
+
+const covers = [
+  { title: 'Structural repairs', text: 'Repairs to the structure that carries the cars and the building above.' },
+  { title: 'Waterproofing', text: 'Protecting the structure from water and salt once the repairs are done.' },
+  { title: 'Structural welding', text: 'Welding work on the structural steel.' },
+  { title: 'Structural beam installation', text: 'New structural beams where the old ones can no longer do the job.' },
+  { title: 'Exterior joint sealing', text: 'Sealing the joints where water finds its way in.' },
+  { title: 'Demolition', text: 'Taking out failed sections before the rebuild.' },
+];
+
+// Bracketed answers are client placeholders from Figma; they are shown but kept out of the FAQ schema.
+const questions = [
+  { title: 'Do you charge for an estimate?', text: 'No. Tell us about the building, we look at the exterior and price the work at no cost.' },
+  { title: 'Is the work under warranty?', text: 'Yes. We stand behind our work with a warranty. Ask for the terms with your estimate.' },
+  { title: 'Do you take emergency repairs?', text: `Yes. When a facade, parapet or roof can’t wait, call the office on ${SITE.phone}.` },
+  { title: 'Where do you work?', text: 'All five New York City boroughs and Connecticut. Our office is in the Bronx.' },
+  { title: 'Are you licensed and insured?', text: '[NYC DOB licence no.] and [Insurance carrier]. Details to come from the client.' },
+  { title: 'Can the garage stay open during the work?', text: '[Answer to come from the client: phasing and access during repairs.]' },
+];
+
+const pageUrl = new URL('/parking-garage-restoration/', Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Parking garage restoration', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Parking garage restoration',
+    serviceType: 'Parking garage restoration',
+    description: 'Structural repairs and waterproofing that keep a parking garage in service: structural welding, structural beam installation, exterior joint sealing and demolition.',
+    url: pageUrl,
+    provider: { '@id': new URL('/#business', Astro.site).href },
+    areaServed: BOROUGHS.map((b) => ({ '@type': b === 'Connecticut' ? 'State' : 'City', name: b === 'Connecticut' ? b : `${b}, NY` })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: questions
+      .filter((q) => !q.text.includes('['))
+      .map((q) => ({ '@type': 'Question', name: q.title, acceptedAnswer: { '@type': 'Answer', text: q.text } })),
+  },
+];
+---
+<Base
+  title="Parking Garage Restoration in NYC | FORA Corp"
+  description="FORA Corp repairs and waterproofs parking garages across New York City: structural repairs, welding, beam installation and joint sealing. Free estimates."
+  schema={schema}
+>
+  <PageHero />
+  <Intro />
+  <Tiles id="covers" title="What the work covers" items={covers} tone="bone" mobile="grid" />
+  <Band />
+  <Projects />
+  <Steps />
+  <Tiles id="faq" title="Questions owners ask" items={questions} tone="white" mobile="stack" />
+  <Contact source="Parking garage restoration page" service="Parking garage restoration" />
+</Base>

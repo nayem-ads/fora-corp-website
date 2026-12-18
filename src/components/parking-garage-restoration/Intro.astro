@@ -1,0 +1,57 @@
+---
+// Figma V4 35:435 "Intro"
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { SITE } from '../../data/site';
+const points = ['Free estimate on every job', 'Warranty on our work', `Emergency repairs: call ${SITE.phone}`];
+---
+<section class="intro" aria-labelledby="intro-title">
+  <div class="container intro__row">
+    <h2 id="intro-title" class="intro__title t-h2" data-reveal><span>Repair the structure,</span> <span>then keep the water out.</span></h2>
+    <div class="intro__copy" data-reveal>
+      <p class="intro__lead">We handle the structural repairs and waterproofing that keep a garage in service.</p>
+      <p class="intro__body">Water and road salt work their way into a garage through cracks and failed joints, and the structure pays for it. We repair the structural damage first, then waterproof so the repair is protected.</p>
+      <ul class="intro__list" role="list">
+        {points.map((p) => <li>{p}</li>)}
+      </ul>
+      <div class="intro__actions">
+        <Button service="garage" class="intro-cta" />
+        <a class="intro__call" href={SITE.phoneHref} data-cta="call"><Icon name="phone" />Call {SITE.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro { background: var(--white); padding-block: 96px; }
+  .intro__row { display: flex; align-items: center; gap: clamp(48px, 7.2vw, 104px); }
+  .intro__title { flex: 0 0 min(520px, 40%); color: var(--forest); }
+  .intro__title span { display: block; }
+  .intro__copy { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  .intro__lead { font-size: 20px; line-height: 31px; }
+  .intro__body { font-size: 17px; line-height: 27px; }
+  .intro__list { display: flex; flex-direction: column; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .intro__list li { position: relative; padding-left: 16px; font-size: 14px; line-height: 21px; }
+  .intro__list li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--leaf); }
+  .intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-top: 10px; }
+  .intro__call { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--forest); font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+  .intro__call :global(svg) { flex: none; }
+  .intro__call:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+
+  @media (max-width: 1199px) {
+    .intro__row { flex-direction: column; align-items: flex-start; gap: 32px; }
+    .intro__title { flex: none; }
+  }
+  @media (max-width: 767px) {
+    .intro { padding-block: 56px; }
+    .intro__row { gap: 20px; }
+    .intro__title span { display: inline; }
+    .intro__copy { gap: 16px; }
+    .intro__lead { font-size: 18px; line-height: 28px; }
+    .intro__list { margin-top: 8px; }
+    .intro__actions { flex-direction: column; align-items: stretch; align-self: stretch; gap: 16px; padding-top: 8px; }
+    .intro__actions :global(.intro-cta) { display: flex; width: 100%; }
+    .intro__actions :global(.intro-cta .btn__label) { flex: 1; }
+    .intro__call { align-self: flex-start; min-height: 20px; padding-block: 12px; margin-block: -12px; }
+  }
+</style>

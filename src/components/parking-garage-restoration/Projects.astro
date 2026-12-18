@@ -1,0 +1,78 @@
+---
+// Figma V4 35:518 "Projects (placeholders)". Mobile: swipe row like home Recent work (30:2).
+const projects = Array.from({ length: 3 }, () => ({ title: '[Garage project address]', scope: '[Scope of work to come]' }));
+---
+<section class="gp" aria-labelledby="gp-title">
+  <div class="container">
+    <h2 id="gp-title" class="t-h2 text-forest" data-reveal>Garage projects</h2>
+    <div class="gp__row" data-gp-row role="region" aria-label="Garage projects">
+      {projects.map((p) => (
+        <article class="gp-card" data-reveal>
+          <div class="gp-card__media placeholder" role="img" aria-label="Photo to come: garage project">
+            <span class="gp-card__ph-title">Photo to come</span>
+            <span>Garage project</span>
+          </div>
+          <div class="gp-card__body">
+            <h3 class="t-h4">{p.title}</h3>
+            <p class="t-small text-stone">{p.scope}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="gp__dots" aria-hidden="true" data-gp-dots>
+      {projects.map((_, i) => <span class:list={[i === 0 && 'is-on']} />)}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Mobile swipe row: sync position bars; focusable only while it scrolls.
+  document.querySelectorAll<HTMLElement>('[data-gp-row]').forEach((row) => {
+    const dots = row.parentElement?.querySelectorAll<HTMLElement>('[data-gp-dots] span') ?? [];
+    const cards = row.children;
+    const sync = () => {
+      const scrolls = row.scrollWidth > row.clientWidth + 1;
+      if (scrolls) row.setAttribute('tabindex', '0');
+      else row.removeAttribute('tabindex');
+      if (!scrolls || cards.length < 2) return;
+      const step = (cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft;
+      let i = Math.round(row.scrollLeft / step);
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 2) i = cards.length - 1;
+      dots.forEach((d, n) => d.classList.toggle('is-on', n === i));
+    };
+    let raf = 0;
+    row.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+</script>
+
+<style>
+  .gp { background: var(--white); padding-block: 96px; }
+  .gp__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
+  .gp-card { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .gp-card__media { aspect-ratio: 410 / 287; gap: 6px; white-space: nowrap; }
+  .gp-card__ph-title { color: var(--forest); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.005em; }
+  .gp-card__body { display: flex; flex-direction: column; gap: 8px; }
+  .gp-card h3 { color: var(--ink); }
+  .gp__dots { display: none; }
+
+  @media (max-width: 767px) {
+    .gp { padding-block: 56px; }
+    .gp__row {
+      display: flex; gap: 16px; margin-top: 24px; overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+      margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .gp__row::-webkit-scrollbar { display: none; }
+    .gp__row:focus-visible { outline-offset: -2px; }
+    .gp-card { flex: 0 0 280px; gap: 16px; scroll-snap-align: start; }
+    .gp-card__media { aspect-ratio: 280 / 210; }
+    .gp-card__ph-title { font-size: 18px; line-height: 24px; }
+    .gp-card__body { gap: 6px; }
+    .gp__dots { display: flex; gap: 6px; margin-top: 24px; }
+    .gp__dots span { width: 28px; height: 3px; background: var(--line); transition: background-color 200ms ease-out; }
+    .gp__dots span.is-on { background: var(--forest); }
+  }
+</style>
