@@ -1,0 +1,45 @@
+---
+// Figma 37:574 "Band": emergency call-out with leaf estimate button + white outline call button.
+import Button from '../Button.astro';
+---
+<section class="band" aria-labelledby="band-title">
+  <div class="container band__inner">
+    <div class="band__copy" data-reveal>
+      <h2 id="band-title" class="t-h3">Emergency repair? Call the office.</h2>
+      <p class="band__text">When a facade, parapet or roof can’t wait, call the office.<br class="br-d" /> We take emergency exterior repairs.</p>
+    </div>
+    <div class="band__actions" data-reveal>
+      <Button class="band-leaf" />
+      <Button kind="call" variant="ghost-light" class="band-call" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .band { background: var(--forest); color: var(--white); padding-block: 72px; }
+  .band__inner { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+  .band__copy { display: flex; flex-direction: column; gap: 14px; max-width: 700px; }
+  .band__text { font-size: 16px; line-height: 25px; }
+
+  .band__actions { display: flex; flex-wrap: wrap; gap: 12px; flex: none; }
+  .band__actions :global(.band-leaf.btn--primary) { background: var(--leaf); color: var(--ink); }
+  .band__actions :global(.band-leaf.btn--primary:hover) { background: #95cc3f; }
+  .band__actions :global(.band-leaf .btn__arrow) { background: var(--deep); color: var(--leaf); }
+  .band__actions :global(.band-leaf:focus-visible),
+  .band__actions :global(.band-call:focus-visible) { outline-color: var(--white); }
+  .band__actions :global(.band-call .btn__label) { padding-inline: 22px; }
+
+  @media (max-width: 1199px) {
+    .band__inner { flex-direction: column; align-items: flex-start; gap: 32px; }
+  }
+  @media (max-width: 767px) {
+    .band { padding-block: 48px 56px; }
+    .band__inner { gap: 28px; }
+    .band__copy { gap: 12px; }
+    .br-d { display: none; }
+    .band__actions { flex-direction: column; width: 100%; }
+    .band__actions :global(.btn) { display: flex; width: 100%; }
+    .band__actions :global(.band-leaf .btn__label) { flex: 1; }
+    .band__actions :global(.band-call .btn__label) { flex: 1; justify-content: center; }
+  }
+</style>

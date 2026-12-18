@@ -5,12 +5,27 @@ import FormHiddenFields from '../FormHiddenFields.astro';
 import { SITE, SERVICES, BOROUGHS, FORM_ENDPOINT } from '../../data/site';
 
 const SERVICE_OPTIONS = [...SERVICES.map((s) => s.label), 'Not sure yet'];
+
+// Reused on every page. Inner pages pass their own source (email subject), copy and default service.
+interface Props {
+  source?: string;
+  heading?: string;   // '\n' = line break on desktop
+  lead?: string;
+  service?: string;   // a label from SERVICES to preselect
+}
+const {
+  source = 'Home page',
+  heading = 'Tell us about\nyour building.',
+  lead = 'Free estimates on every job. For emergency repairs, call the office.',
+  service,
+} = Astro.props;
+const headLines = heading.split('\n');
 ---
 <section id="contact" class="contact bg-forest" aria-labelledby="contact-title">
   <div class="container grid">
     <div class="head" data-reveal>
-      <h2 id="contact-title" class="t-h2">Tell us about<br /> your building.</h2>
-      <p class="lead">Free estimates on every job. For emergency repairs, call the office.</p>
+      <h2 id="contact-title" class="t-h2">{headLines.map((l, i) => <>{l}{i < headLines.length - 1 && <><br /> </>}</>)}</h2>
+      <p class="lead">{lead}</p>
     </div>
 
     <div class="details">
@@ -27,7 +42,7 @@ const SERVICE_OPTIONS = [...SERVICES.map((s) => s.label), 'Not sure yet'];
     </div>
 
     <form id="estimate" class="card" action={FORM_ENDPOINT} method="POST" data-estimate-form aria-labelledby="estimate-title" data-reveal>
-      <FormHiddenFields source="Home page" />
+      <FormHiddenFields source={source} />
       <h3 id="estimate-title" class="t-h3 text-forest">Request a free estimate</h3>
 
       <div class="fields">
@@ -53,7 +68,7 @@ const SERVICE_OPTIONS = [...SERVICES.map((s) => s.label), 'Not sure yet'];
         <div class="field field--select field--full" data-field>
           <select id="est-service" name="Service needed" data-service-select>
             <option value="">Service needed</option>
-            {SERVICE_OPTIONS.map((label) => <option value={label}>{label}</option>)}
+            {SERVICE_OPTIONS.map((label) => <option value={label} selected={label === service}>{label}</option>)}
           </select>
           <label for="est-service">Service needed</label>
           <Icon name="chevron" size={18} class="chev" />

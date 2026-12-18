@@ -1,0 +1,51 @@
+---
+// Figma 37:480 "V4 / Contact / Desktop". Mobile layout follows the home mobile frame (29:5) patterns.
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/contact/PageHeader.astro';
+import ContactMain from '../components/contact/ContactMain.astro';
+import MapBlock from '../components/contact/MapBlock.astro';
+import Band from '../components/contact/Band.astro';
+import { SITE } from '../data/site';
+
+const title = 'Contact FORA Corp | Free Restoration Estimates, NYC';
+const description = 'Contact FORA Corp for a free estimate on facade, parking garage or roofing restoration in New York City. Call 718 785-7003 or visit 434 Bryant Ave, Bronx.';
+const url = new URL('/contact/', Astro.site).href;
+const business = new URL('/#business', Astro.site).href;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    about: { '@id': business },
+    mainEntity: {
+      '@id': business,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer service',
+        telephone: '+1-718-785-7003',
+        email: SITE.email,
+        areaServed: 'US-NY',
+        availableLanguage: 'en',
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Contact', item: url },
+    ],
+  },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <PageHeader />
+  <ContactMain />
+  <MapBlock />
+  <Band />
+</Base>

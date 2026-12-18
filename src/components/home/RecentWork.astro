@@ -49,7 +49,7 @@ const projects = [
   <div class="container rw__inner">
     <div class="rw__head">
       <h2 id="rw-title" class="t-h2 text-forest" data-reveal>Recent work</h2>
-      <a href="#projects" class="btn btn--ghost rw__all rw__all--top">
+      <a href="/projects/" class="btn btn--ghost rw__all rw__all--top">
         <span class="btn__label">All projects<Icon name="arrow" /></span>
       </a>
     </div>
@@ -75,7 +75,7 @@ const projects = [
             ))}
           </ul>
         </div>
-        <a href="#projects" class="rw-link" aria-label={`View project: ${featured.title}`}>View project</a>
+        <a href="/projects/" class="rw-link" aria-label={`View project: ${featured.title}`}>View project</a>
       </div>
     </article>
 
@@ -106,7 +106,7 @@ const projects = [
       {projects.map((_, i) => <span class:list={[i === 0 && 'is-on']} />)}
     </div>
 
-    <a href="#projects" class="btn btn--ghost rw__all rw__all--bottom">
+    <a href="/projects/" class="btn btn--ghost rw__all rw__all--bottom">
       <span class="btn__label">All projects<Icon name="arrow" /></span>
     </a>
   </div>

@@ -33,20 +33,24 @@ export const LEAD_EMAIL = 'nayem.adsmanager@gmail.com';
 export const FORM_ENDPOINT = `https://formsubmit.co/${LEAD_EMAIL}`;
 
 export const SERVICES = [
-  { id: 'facade', label: 'Facade restoration' },
-  { id: 'garage', label: 'Parking garage restoration' },
-  { id: 'roofing', label: 'Roofing' },
-  { id: 'consultation', label: 'Restoration consultations' },
+  { id: 'facade', label: 'Facade restoration', href: '/facade-restoration/' },
+  { id: 'garage', label: 'Parking garage restoration', href: '/parking-garage-restoration/' },
+  { id: 'roofing', label: 'Roofing', href: '/roofing-waterproofing/' },
+  { id: 'consultation', label: 'Restoration consultations', href: '/roofing-waterproofing/#consultations' },
 ] as const;
 
 export const BOROUGHS = ['Manhattan', 'Brooklyn', 'Queens', 'The Bronx', 'Staten Island', 'Connecticut'];
 
-// Home-page anchors (inner pages come later).
 export const NAV = [
   { label: 'Services', href: '/#services' },
-  { label: 'Projects', href: '/#projects' },
-  { label: 'About', href: '/#about' },
-  { label: 'Team', href: '/#team' },
-  { label: 'Suppliers', href: '/#suppliers' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Team', href: '/about/#team' },
+  { label: 'Suppliers', href: '/about/#suppliers' },
+  { label: 'Contact', href: '/contact/' },
 ] as const;
+
+export const PAGES = [
+  '/', '/facade-restoration/', '/parking-garage-restoration/', '/roofing-waterproofing/',
+  '/projects/', '/emergency-service/', '/about/', '/contact/',
+];

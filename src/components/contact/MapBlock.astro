@@ -1,0 +1,53 @@
+---
+// Figma 37:567 "Map (placeholder)". No third-party map embed (strict CSP): placeholder + a Google Maps directions link.
+import Icon from '../Icon.astro';
+import { SITE } from '../../data/site';
+const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.address.full)}`;
+---
+<section class="map" aria-labelledby="map-title">
+  <div class="container map__inner">
+    <div class="map__head" data-reveal>
+      <h2 id="map-title" class="t-h2 text-forest">Find the office</h2>
+      <div class="map__where">
+        <p class="map__addr">{SITE.address.full}</p>
+        <a class="map__link" href={directions} target="_blank" rel="noopener noreferrer">
+          Get directions<span class="sr-only"> (opens Google Maps in a new tab)</span>
+          <Icon name="arrow" size={18} />
+        </a>
+      </div>
+    </div>
+    <div class="map__slot placeholder" role="img" aria-label={`Map of the FORA Corp office at ${SITE.address.full}, to come`} data-reveal>
+      <p class="map__slot-title t-h4">Map to come</p>
+      <p>{SITE.address.full}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .map { background: var(--white); padding-block: 96px; }
+  .map__inner { display: flex; flex-direction: column; gap: 48px; }
+  .map__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+  .map__where { flex: 0 0 440px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .map__addr { font-size: 17px; line-height: 27px; color: var(--stone); }
+  .map__link {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: -10px;
+    font-size: 15px; line-height: 20px; font-weight: 600; color: var(--forest);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  }
+  .map__link:hover { text-decoration-thickness: 2px; }
+  .map__link :global(svg) { transition: transform 200ms ease; }
+  .map__link:hover :global(svg) { transform: translateX(3px); }
+
+  .map__slot { height: 380px; gap: 6px; border-radius: var(--radius); }
+  .map__slot-title { color: var(--forest); }
+
+  @media (max-width: 1023px) {
+    .map__where { flex-basis: auto; }
+  }
+  @media (max-width: 767px) {
+    .map { padding-block: 56px; }
+    .map__inner { gap: 24px; }
+    .map__head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .map__slot { height: 240px; }
+  }
+</style>

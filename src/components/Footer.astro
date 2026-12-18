@@ -21,7 +21,7 @@ const company = order.map((l) => NAV.find((n) => n.label === l)!).filter(Boolean
       <div class="footer__links">
         <nav class="footer__col" aria-label="Services">
           <p class="t-label">Services</p>
-          <ul role="list">{SERVICES.map((s) => <li><a href="/#services">{s.label}</a></li>)}</ul>
+          <ul role="list">{SERVICES.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
         </nav>
         <nav class="footer__col" aria-label="Company">
           <p class="t-label">Company</p>
