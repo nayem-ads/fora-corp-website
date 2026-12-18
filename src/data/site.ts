@@ -35,7 +35,7 @@ export const FORM_ENDPOINT = `https://formsubmit.co/${LEAD_EMAIL}`;
 export const SERVICES = [
   { id: 'facade', label: 'Facade restoration', href: '/facade-restoration/' },
   { id: 'garage', label: 'Parking garage restoration', href: '/parking-garage-restoration/' },
-  { id: 'roofing', label: 'Roofing', href: '/roofing-waterproofing/' },
+  { id: 'roofing', label: 'Roofing and waterproofing', href: '/roofing-waterproofing/' },
   { id: 'consultation', label: 'Restoration consultations', href: '/roofing-waterproofing/#consultations' },
 ] as const;
 
@@ -49,6 +49,12 @@ export const NAV = [
   { label: 'Suppliers', href: '/about/#suppliers' },
   { label: 'Contact', href: '/contact/' },
 ] as const;
+
+// Header "Services" menu: the service pages plus emergency service.
+export const SERVICE_MENU = [
+  ...SERVICES.map((s) => ({ label: s.label, href: s.href })),
+  { label: 'Emergency service', href: '/emergency-service/' },
+];
 
 export const PAGES = [
   '/', '/facade-restoration/', '/parking-garage-restoration/', '/roofing-waterproofing/',

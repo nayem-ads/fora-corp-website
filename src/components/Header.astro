@@ -5,8 +5,12 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import Icon from './Icon.astro';
 import Button from './Button.astro';
-import { NAV, SITE } from '../data/site';
+import { NAV, SITE, SERVICE_MENU } from '../data/site';
 const { estimateHref = '#estimate' } = Astro.props as { estimateHref?: string };
+const path = Astro.url.pathname;
+const current = (href: string) => (href === path ? 'page' : undefined);
+const inServices = SERVICE_MENU.some((m) => m.href.split('#')[0] === path);
+const rest = NAV.filter((n) => n.label !== 'Services');
 ---
 <div class="utility" role="note" aria-label="What we offer">
   <div class="utility__inner">
@@ -29,7 +33,20 @@ const { estimateHref = '#estimate' } = Astro.props as { estimateHref?: string };
       <Image src={logo} alt="" width={234} height={116} loading="eager" class="logo__img" />
     </a>
     <nav class="nav" aria-label="Main">
-      <ul role="list">{NAV.map((n) => <li><a href={n.href} class="nav__link t-nav">{n.label}</a></li>)}</ul>
+      <ul role="list">
+        <li class="dd" data-dd>
+          <button type="button" class:list={['nav__link t-nav dd__btn', inServices && 'is-current']} aria-expanded="false" aria-controls="services-menu">
+            Services<Icon name="chevron" size={14} />
+          </button>
+          <div id="services-menu" class="dd__panel" hidden>
+            <ul role="list">
+              {SERVICE_MENU.map((m) => <li><a href={m.href} class="dd__link" aria-current={current(m.href)}>{m.label}</a></li>)}
+              <li class="dd__all"><a href="/#services" class="dd__link">All services on one page</a></li>
+            </ul>
+          </div>
+        </li>
+        {rest.map((n) => <li><a href={n.href} class="nav__link t-nav" aria-current={current(n.href)}>{n.label}</a></li>)}
+      </ul>
     </nav>
     <div class="actions">
       <a href={SITE.phoneHref} class="actions__phone">{SITE.phone}</a>
@@ -48,7 +65,12 @@ const { estimateHref = '#estimate' } = Astro.props as { estimateHref?: string };
 
 <div id="mobile-menu" class="m-menu" hidden>
   <nav aria-label="Mobile">
-    <ul role="list" class="m-menu__list">{NAV.map((n) => <li><a href={n.href} class="m-menu__link">{n.label}</a></li>)}</ul>
+    <p class="m-menu__group">Services</p>
+    <ul role="list" class="m-menu__sub">{SERVICE_MENU.map((m) => <li><a href={m.href} class="m-menu__sublink" aria-current={current(m.href)}>{m.label}</a></li>)}</ul>
+    <ul role="list" class="m-menu__list">
+      <li><a href="/" class="m-menu__link" aria-current={current('/')}>Home</a></li>
+      {rest.map((n) => <li><a href={n.href} class="m-menu__link" aria-current={current(n.href)}>{n.label}</a></li>)}
+    </ul>
   </nav>
   <div class="m-menu__ctas">
     <Button block href={estimateHref} />
@@ -82,7 +104,23 @@ const { estimateHref = '#estimate' } = Astro.props as { estimateHref?: string };
   .nav ul { display: flex; gap: 36px; }
   .nav__link { position: relative; display: block; padding-block: 8px; color: var(--ink); white-space: nowrap; }
   .nav__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1.5px; background: var(--forest); transform: scaleX(0); transform-origin: left; transition: transform 200ms ease; }
-  .nav__link:hover::after { transform: scaleX(1); }
+  .nav__link:hover::after, .nav__link[aria-current='page']::after, .nav__link.is-current::after { transform: scaleX(1); }
+  .dd { position: relative; }
+  .dd__btn { display: flex; align-items: center; gap: 6px; border: 0; padding: 8px 0; background: none; cursor: pointer; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--ink); }
+  .nav .dd__panel ul { display: block; }
+  .dd__btn :global(svg) { transition: transform 200ms ease; }
+  .dd__btn[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
+  .dd__panel {
+    position: absolute; top: calc(100% + 14px); left: -24px; z-index: 60; min-width: 300px;
+    background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--forest); border-radius: var(--radius);
+    box-shadow: 0 18px 40px rgba(20, 28, 23, 0.12); padding: 10px 0;
+  }
+  .dd__panel::before { content: ''; position: absolute; left: 0; right: 0; top: -17px; height: 14px; }
+  .dd__link { display: block; padding: 11px 24px; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .dd__link:hover, .dd__link:focus-visible { background: var(--bone); color: var(--forest); }
+  .dd__link[aria-current='page'] { color: var(--forest); box-shadow: inset 3px 0 0 var(--leaf); }
+  .dd__all { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .dd__all .dd__link { font-size: 14px; color: var(--stone); }
   .actions { display: flex; align-items: center; gap: 24px; }
   .actions__phone { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--forest); white-space: nowrap; }
   .actions__phone:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -104,6 +142,10 @@ const { estimateHref = '#estimate' } = Astro.props as { estimateHref?: string };
   }
   .m-menu[hidden] { display: none; }
   .m-menu__list li { border-bottom: 1px solid var(--line); }
+  .m-menu__group { margin-top: 12px; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--stone); text-transform: uppercase; letter-spacing: 0.06em; }
+  .m-menu__sub { margin: 6px 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .m-menu__sublink { display: flex; align-items: center; min-height: 44px; font-size: 18px; line-height: 24px; font-weight: 500; color: var(--forest); }
+  .m-menu__sublink[aria-current='page'], .m-menu__link[aria-current='page'] { color: var(--forest); text-decoration: underline; text-decoration-color: var(--leaf); text-decoration-thickness: 3px; text-underline-offset: 6px; }
   .m-menu__link { display: flex; align-items: center; min-height: 64px; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
   .m-menu__ctas { display: grid; gap: 10px; margin-top: 28px; }
   .m-menu__meta { margin-top: 20px; }
@@ -129,6 +171,25 @@ const { estimateHref = '#estimate' } = Astro.props as { estimateHref?: string };
     sentinel.setAttribute('aria-hidden', 'true');
     header.before(sentinel);
     new IntersectionObserver(([e]) => header.classList.toggle('is-stuck', !e.isIntersecting)).observe(sentinel);
+  }
+  // Services dropdown: click/keyboard toggle, opens on hover for mouse users, closes on outside click / Escape.
+  const dd = document.querySelector<HTMLElement>('[data-dd]');
+  const ddBtn = dd?.querySelector<HTMLButtonElement>('.dd__btn');
+  const ddPanel = dd?.querySelector<HTMLElement>('.dd__panel');
+  if (dd && ddBtn && ddPanel) {
+    let t: number | undefined;
+    let hoverOpenedAt = 0;
+    const set = (open: boolean) => { ddBtn.setAttribute('aria-expanded', String(open)); ddPanel.hidden = !open; };
+    ddBtn.addEventListener('click', () => {
+      const open = ddBtn.getAttribute('aria-expanded') === 'true';
+      if (open && Date.now() - hoverOpenedAt < 600) return; // the hover just opened it; keep it open
+      set(!open);
+    });
+    dd.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); if (ddPanel.hidden) hoverOpenedAt = Date.now(); set(true); } });
+    dd.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') t = window.setTimeout(() => set(false), 180); });
+    dd.addEventListener('focusout', (e) => { if (!dd.contains(e.relatedTarget as Node)) set(false); });
+    document.addEventListener('click', (e) => { if (!dd.contains(e.target as Node)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ddPanel.hidden) { set(false); ddBtn.focus(); } });
   }
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = document.getElementById('mobile-menu');

@@ -2,7 +2,7 @@
 // Figma: Footer 23:98 (desktop) / 30:311 (mobile)
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
-import { SITE, SERVICES, BOROUGHS, NAV } from '../data/site';
+import { SITE, SERVICE_MENU, BOROUGHS, NAV } from '../data/site';
 const order = ['About', 'Projects', 'Team', 'Suppliers', 'Contact'];
 const company = order.map((l) => NAV.find((n) => n.label === l)!).filter(Boolean);
 ---
@@ -21,7 +21,7 @@ const company = order.map((l) => NAV.find((n) => n.label === l)!).filter(Boolean
       <div class="footer__links">
         <nav class="footer__col" aria-label="Services">
           <p class="t-label">Services</p>
-          <ul role="list">{SERVICES.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+          <ul role="list">{SERVICE_MENU.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
         </nav>
         <nav class="footer__col" aria-label="Company">
           <p class="t-label">Company</p>
@@ -39,8 +39,8 @@ const company = order.map((l) => NAV.find((n) => n.label === l)!).filter(Boolean
     </div>
     <div class="footer__bottom">
       <p class="footer__promises t-label">
-        <span>Emergency service</span><span class="footer__div" aria-hidden="true"></span>
-        <span>Free estimates</span><span class="footer__div" aria-hidden="true"></span>
+        <a href="/emergency-service/">Emergency service</a><span class="footer__div" aria-hidden="true"></span>
+        <a href="/contact/">Free estimates</a><span class="footer__div" aria-hidden="true"></span>
         <span>Warranties<span class="d-only"> on our work</span></span>
       </p>
       <p class="t-small text-stone footer__legal">
