@@ -1,4 +1,209 @@
 ---
-// STUB — replaced by section agent
+// Figma V4: desktop 19:52 · mobile 29:17 (film area) + 29:24 (copy) + 29:38 (promises)
+import { Picture, getImage } from 'astro:assets';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { SITE, HERO_VIDEO } from '../../data/site';
+import heroPhoto from '../../assets/photos/scaffold-brick-wide.jpg';
+
+const poster = HERO_VIDEO ? await getImage({ src: heroPhoto, width: 1920, format: 'webp' }) : null;
+
+const promises = [
+  { title: 'Emergency service', text: 'When a facade, parapet or roof can’t wait, call the office. We take emergency exterior repairs.' },
+  { title: 'Warranties', text: 'We stand behind our work with a warranty. Ask for the terms with your estimate.' },
+  { title: 'Free estimates', text: 'Tell us about the building. We look at the exterior and price the work at no cost.' },
+];
 ---
-<section class="container section"><h2 class="t-h2">Hero</h2></section>
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <div class="hero__media">
+    {HERO_VIDEO ? (
+      <video class="hero__video" data-hero-video src={HERO_VIDEO} poster={poster?.src} muted autoplay loop playsinline preload="auto" aria-label="FORA Corp crew restoring a brick facade from a suspended scaffold"></video>
+    ) : (
+      <Picture
+        src={heroPhoto}
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1280, 1920]}
+        sizes="100vw"
+        alt="FORA Corp crew on a suspended scaffold restoring a red brick facade in New York"
+        loading="eager"
+        fetchpriority="high"
+        class="hero__img"
+      />
+    )}
+    <div class="hero__shade" aria-hidden="true"></div>
+
+    <div class="hero__copy container">
+      <h1 id="hero-title" class="hero__title t-display">
+        <span>Exterior restoration</span>
+        <span>for New York buildings.</span>
+      </h1>
+      <p class="hero__lead">
+        FORA Corp is a general contractor for exterior building restoration: facade rehabilitation, masonry and structural repairs, roofing, waterproofing and suspended scaffolding. We work in all five boroughs and Connecticut.
+      </p>
+      <div class="hero__actions">
+        <Button class="hero-cta" />
+        <Button kind="call" variant="ghost-light" class="hero-call" />
+      </div>
+    </div>
+
+    {HERO_VIDEO && (
+      <div class="hero__film container">
+        <button type="button" class="film-btn" data-film-play>
+          <svg class="film-btn__icon" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true" focusable="false">
+            <path d="M43 22C43 33.598 33.598 43 22 43C10.402 43 1 33.598 1 22C1 10.402 10.402 1 22 1C33.598 1 43 10.402 43 22Z" stroke-width="1.5" stroke="currentColor" />
+            <path d="M18 14.5V29.5L30 22L18 14.5Z" fill="currentColor" />
+          </svg>
+          <span>Play the film (0:15)</span>
+        </button>
+      </div>
+    )}
+  </div>
+
+  <div class="hero__promises container">
+    <div class="promises">
+      <ul class="promises__list" role="list">
+        {promises.map((p) => (
+          <li class="promise">
+            <h2 class="promise__title">{p.title}</h2>
+            <p class="promise__text">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+      <a class="promises__call" href={SITE.phoneHref} data-cta="call">
+        <span class="promises__call-text">
+          <span class="promises__call-label">Emergency repair? Call the office</span>
+          <span class="promises__call-number">{SITE.phone}</span>
+        </span>
+        <span class="promises__call-icon" aria-hidden="true"><Icon name="phone" /></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const playBtn = document.querySelector<HTMLButtonElement>('[data-film-play]');
+  if (video) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    }
+    playBtn?.addEventListener('click', () => {
+      video.muted = false;
+      video.controls = true;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+      playBtn.closest('.hero__film')?.setAttribute('hidden', '');
+      video.focus();
+    });
+  }
+</script>
+
+<style>
+  .hero { position: relative; background: var(--white); padding-bottom: 64px; }
+
+  /* ---- Film / still (19:53) ---- */
+  .hero__media { position: relative; height: 660px; overflow: hidden; background: var(--deep); color: var(--white); }
+  .hero__media :global(picture) { position: absolute; inset: 0; }
+  .hero__media :global(.hero__img),
+  .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .hero__shade {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(10, 26, 15, 0.84) 0%, rgba(10, 26, 15, 0.46) 42%, rgba(10, 26, 15, 0) 78%);
+  }
+
+  /* ---- Copy (19:55) ---- */
+  .hero__copy { position: relative; padding-top: 84px; }
+  .hero__title { color: var(--white); }
+  .hero__title span { display: block; }
+  .hero__lead { max-width: 600px; margin-top: 24px; font-size: 20px; line-height: 31px; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .hero__actions :global(.hero-cta) { background: var(--leaf); color: var(--ink); }
+  .hero__actions :global(.hero-cta:hover) { background: #7cb02a; }
+  .hero__actions :global(.hero-cta .btn__arrow) { background: var(--deep); color: var(--leaf); }
+  .hero__actions :global(.hero-call .btn__label) { padding-inline: 22px; }
+  .hero__actions :global(.btn:focus-visible) { outline-color: var(--white); }
+
+  /* ---- Film control (19:65) ---- */
+  .hero__film { position: absolute; left: 0; right: 0; bottom: 100px; display: flex; justify-content: flex-end; pointer-events: none; }
+  .film-btn {
+    pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none;
+    color: var(--white); font-size: 14px; line-height: 20px; font-weight: 500;
+  }
+  .film-btn__icon { flex: none; transition: transform 200ms ease; }
+  .film-btn:hover .film-btn__icon { transform: scale(1.06); }
+  .film-btn:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
+
+  /* ---- Promises (19:70) ---- */
+  .hero__promises { position: relative; z-index: 2; margin-top: -72px; }
+  .promises {
+    display: flex; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 8px 18px -2px rgba(10, 33, 18, 0.18), 0 30px 60px -12px rgba(10, 33, 18, 0.34);
+    animation: promises-rise 600ms cubic-bezier(0.2, 0.7, 0.1, 1) 200ms both;
+  }
+  @keyframes promises-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .promises { animation: none; } }
+
+  .promises__list { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .promise { display: flex; flex-direction: column; gap: 10px; padding: 31px 32px; border-right: 1px solid var(--line); }
+  .promise:last-child { border-right: 0; }
+  .promise__title { color: var(--forest); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.005em; }
+  .promise__text { color: var(--stone); font-size: 14px; line-height: 21px; }
+
+  .promises__call {
+    flex: none; width: 300px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 31px 32px; background: var(--forest); color: var(--white); transition: background-color 160ms ease;
+  }
+  .promises__call:hover { background: var(--forest-hover); }
+  .promises__call:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+  .promises__call-text { display: flex; flex-direction: column; gap: 6px; }
+  .promises__call-label { font-size: 14px; line-height: 20px; font-weight: 500; }
+  .promises__call-number { font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
+  .promises__call-icon { display: none; }
+
+  /* Narrow desktop / tablet: promise columns + full-width call row */
+  @media (max-width: 1199px) {
+    .promises { flex-direction: column; }
+    .promises__call { width: auto; padding: 24px 32px; }
+    .promises__call-text { flex-direction: row; align-items: baseline; flex-wrap: wrap; column-gap: 20px; }
+  }
+
+  /* ---- Mobile (29:17 / 29:24 / 29:38) ---- */
+  @media (max-width: 767px) {
+    .hero { padding-bottom: 0; }
+    .hero__media { height: auto; overflow: visible; background: var(--forest); }
+    .hero__media :global(picture),
+    .hero__media :global(.hero__img),
+    .hero__video { position: relative; inset: auto; display: block; height: 300px; }
+    .hero__media :global(.hero__img),
+    .hero__video { object-position: 87% 50%; }
+    .hero__shade {
+      inset: 160px 0 auto 0; height: 140px;
+      background: linear-gradient(180deg, rgba(10, 26, 15, 0) 0%, rgba(10, 26, 15, 0.75) 100%);
+    }
+    .hero__copy { padding: 28px 20px 32px; background: var(--forest); }
+    .hero__lead { margin-top: 16px; font-size: 17px; line-height: 27px; }
+    .hero__actions { flex-direction: column; gap: 12px; margin-top: 16px; padding-top: 8px; }
+    .hero__actions :global(.btn) { display: flex; width: 100%; }
+    .hero__actions :global(.btn__label) { flex: 1; }
+    .hero__actions :global(.hero-call .btn__label) { justify-content: center; }
+
+    .hero__film { top: 244px; bottom: auto; justify-content: flex-start; }
+    .film-btn { gap: 10px; min-height: 44px; }
+    .film-btn__icon { width: 36px; height: 36px; }
+
+    .hero__promises { margin-top: 0; padding: 8px 20px 36px; }
+    .promises { flex-direction: column; border: 0; border-radius: 0; box-shadow: none; overflow: visible; animation: none; }
+    .promises__list { grid-template-columns: 1fr; }
+    .promise { gap: 6px; padding: 20px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    .promise:last-child { border-bottom: 1px solid var(--line); }
+    .promises__call { margin-top: 24px; padding: 20px; border-radius: var(--radius); }
+    .promises__call-text { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .promises__call-label, .promises__call-number { white-space: nowrap; }
+    .promises__call-number { font-size: 24px; line-height: 30px; letter-spacing: -0.01em; }
+    .promises__call-icon {
+      display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: none;
+      background: var(--leaf); color: var(--ink); border-radius: var(--radius);
+    }
+  }
+</style>

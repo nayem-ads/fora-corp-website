@@ -1,4 +1,71 @@
 ---
-// STUB — replaced by section agent
+// Figma: desktop 21:168, mobile 30:183. Static photo wall (no motion per Figma notes).
+import { Picture } from 'astro:assets';
+import brickTrees from '../../assets/photos/brick-building-trees.jpg';
+import cornerWhite from '../../assets/photos/building-corner-white.jpg';
+import tallStreet from '../../assets/photos/building-tall-street.jpg';
+import church from '../../assets/photos/church-facade.jpg';
+import treesStreet from '../../assets/photos/building-trees-street.jpg';
+import towerStreet from '../../assets/photos/tower-street.jpg';
+import brickCorner from '../../assets/photos/building-brick-corner.jpg';
+import towersLookup from '../../assets/photos/towers-lookup.jpg';
+
+// Order follows the Figma wall; mobile shows the first six.
+const photos = [
+  { src: brickTrees, alt: 'Red brick apartment block behind bare street trees' },
+  { src: cornerWhite, alt: 'Pale corner apartment tower on a Manhattan intersection' },
+  { src: tallStreet, alt: 'Tall pale apartment building above parked cars and yellow cabs' },
+  { src: church, alt: 'Brick church facade with arched windows' },
+  { src: treesStreet, alt: 'Brick apartment buildings above a tree-lined street' },
+  { src: towerStreet, alt: 'Tall brick tower rising above a busy street' },
+  { src: brickCorner, alt: 'Brick corner building above a crosswalk and yellow cabs' },
+  { src: towersLookup, alt: 'Looking up at brick and stone towers against a clear sky' },
+];
 ---
-<section class="container section"><h2 class="t-h2">Buildings</h2></section>
+<section class="bw" aria-labelledby="bw-title">
+  <div class="container bw__inner">
+    <div class="bw__head">
+      <h2 id="bw-title" class="t-h2 text-forest" data-reveal>Buildings we’ve<br class="bw-br" /> worked on</h2>
+      <p class="t-body text-stone bw__intro" data-reveal>A few of the New York buildings our crews have restored.</p>
+    </div>
+    <ul role="list" class="bw__wall">
+      {photos.map((p) => (
+        <li class="photo bw__photo">
+          <Picture
+            src={p.src}
+            formats={['avif', 'webp']}
+            widths={[338, 616]}
+            sizes="(min-width: 1440px) 308px, (min-width: 768px) 23vw, calc(50vw - 26px)"
+            alt={p.alt}
+            loading="lazy"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .bw { background: var(--bone); }
+  .bw__inner { display: flex; flex-direction: column; gap: 40px; padding-block: 96px; }
+  .bw__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .bw__intro { flex: 0 1 400px; }
+  .bw-br { display: none; }
+
+  .bw__wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .bw__photo { aspect-ratio: 308 / 206; }
+  .bw__photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  @media (max-width: 1199px) {
+    .bw__head { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .bw__intro { flex: none; max-width: 560px; }
+  }
+  @media (max-width: 767px) {
+    .bw__inner { gap: 24px; padding-block: 56px; }
+    .bw__head { gap: 8px; }
+    .bw-br { display: inline; }
+    .bw__wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .bw__photo { aspect-ratio: 169 / 113; }
+    .bw__photo:nth-child(n + 7) { display: none; }
+  }
+</style>

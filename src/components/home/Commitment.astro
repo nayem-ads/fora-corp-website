@@ -1,4 +1,94 @@
 ---
-// STUB — replaced by section agent
+// Figma: desktop 21:153, mobile 30:159. Credentials are client placeholders (keep brackets).
+import { Picture } from 'astro:assets';
+import Button from '../Button.astro';
+import harness from '../../assets/photos/worker-harness-closeup.jpg';
+
+const credentials = [
+  { label: 'Licence', value: '[NYC DOB licence no.]' },
+  { label: 'Insurance', value: '[Insurance carrier]' },
+  { label: 'Warranty', value: '[Warranty terms]' },
+];
 ---
-<section class="container section"><h2 class="t-h2">Commitment</h2></section>
+<section class="cm" aria-labelledby="cm-title">
+  <div class="cm__copy">
+    <h2 id="cm-title" class="t-h2" data-reveal>Workmanship and safety,<br /> on every project.</h2>
+    <p class="cm__lead" data-reveal>
+      We prioritize workmanship quality and on-site safety on every project, from masonry repairs to complex facade and balcony rehabilitation work.
+    </p>
+    <dl class="cm__creds" data-reveal>
+      {credentials.map((c) => (
+        <div class="cm__cred">
+          <dt class="t-label">{c.label}</dt>
+          <dd>{c.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="cm__actions">
+      <Button class="cm-leaf" />
+      <Button kind="call" variant="ghost-light" class="cm-call" />
+    </div>
+  </div>
+  <div class="photo cm__photo">
+    <Picture
+      src={harness}
+      formats={['avif', 'webp']}
+      widths={[600, 900, 1200]}
+      sizes="(min-width: 1024px) 600px, 100vw"
+      alt="FORA worker in a white helmet, respirator and safety harness working from the rig above a Manhattan street"
+      loading="lazy"
+    />
+  </div>
+</section>
+
+<style>
+  .cm { display: flex; align-items: stretch; background: var(--forest); color: var(--white); }
+  .cm__copy {
+    flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px;
+    padding-block: 64px;
+    padding-left: max(var(--gutter), calc((100% - var(--content-max)) / 2));
+    padding-right: 96px;
+  }
+  .cm__lead { max-width: 560px; font-size: 20px; line-height: 31px; }
+
+  .cm__creds { display: flex; padding-top: 24px; }
+  .cm__cred {
+    flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px;
+    padding: 20px 20px 0; border-top: 1px solid var(--white); border-left: 1px solid var(--white);
+  }
+  .cm__cred:first-child { padding-left: 0; border-left: 0; }
+  .cm__cred dd { font-size: 17px; line-height: 27px; }
+
+  .cm__actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 12px; }
+  .cm__actions :global(.cm-leaf.btn--primary) { background: var(--leaf); color: var(--ink); }
+  .cm__actions :global(.cm-leaf.btn--primary:hover) { background: #95cc3f; }
+  .cm__actions :global(.cm-leaf .btn__arrow) { background: var(--deep); color: var(--leaf); }
+  .cm__actions :global(.cm-leaf:focus-visible),
+  .cm__actions :global(.cm-call:focus-visible) { outline-color: var(--white); }
+  .cm__actions :global(.cm-call .btn__label) { padding-inline: 22px; }
+
+  .cm__photo { flex: 0 0 min(600px, 42%); aspect-ratio: 1 / 1; min-height: 100%; }
+  .cm__photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-position: 50% 8%; }
+
+  @media (max-width: 1199px) {
+    .cm { flex-direction: column; }
+    .cm__copy { padding: 72px var(--gutter); }
+    .cm__photo { flex: none; width: 100%; aspect-ratio: 16 / 9; min-height: 0; }
+    .cm__photo :global(img) { object-position: 50% 30%; }
+  }
+  @media (max-width: 767px) {
+    .cm__copy { gap: 20px; padding: 40px var(--gutter) 48px; }
+    .cm__lead { font-size: 17px; line-height: 27px; }
+    .cm__creds { flex-direction: column; padding-top: 0; }
+    .cm__cred, .cm__cred:first-child {
+      flex-direction: row; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 0; border-left: 0;
+    }
+    .cm__cred dd { font-size: 14px; line-height: 21px; text-align: right; }
+    .cm__actions { flex-direction: column; padding-top: 0; }
+    .cm__actions :global(.btn) { display: flex; width: 100%; }
+    .cm__actions :global(.cm-leaf .btn__label) { flex: 1; }
+    .cm__actions :global(.cm-call .btn__label) { flex: 1; justify-content: center; }
+    .cm__photo { display: none; }
+  }
+</style>

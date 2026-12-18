@@ -1,4 +1,50 @@
 ---
-// STUB — replaced by section agent
+// Figma: desktop 21:183, mobile 30:197. Placeholder quotes: the client supplies the real ones.
+const quotes = Array.from({ length: 3 }, () => ({
+  text: '“[Client quote to come: two sentences about the job, the building and how the crew worked.]”',
+  name: '[Client name]',
+  building: '[Building address]',
+}));
 ---
-<section class="container section"><h2 class="t-h2">Testimonials</h2></section>
+<section class="tm" aria-labelledby="tm-title">
+  <div class="container tm__inner">
+    <h2 id="tm-title" class="t-h2 text-forest" data-reveal>What our clients say</h2>
+    <div class="tm__quotes">
+      {quotes.map((q) => (
+        <figure class="tm__quote" data-reveal>
+          <blockquote class="tm__text"><p>{q.text}</p></blockquote>
+          <figcaption class="tm__by">
+            <span class="t-label">{q.name}</span>
+            <span class="t-small text-stone">{q.building}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .tm { background: var(--white); }
+  .tm__inner { display: flex; flex-direction: column; gap: 48px; padding-block: 96px; }
+  .tm__quotes { display: flex; align-items: stretch; }
+  .tm__quote {
+    flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 24px;
+    padding: 4px 40px; border-left: 1px solid var(--line);
+  }
+  .tm__quote:first-child { padding-left: 0; border-left: 0; }
+  .tm__text { margin: 0; font-size: 22px; line-height: 33px; letter-spacing: -0.005em; color: var(--ink); }
+  .tm__by { display: flex; flex-direction: column; gap: 2px; color: var(--ink); }
+
+  @media (max-width: 1023px) {
+    .tm__inner { gap: 8px; }
+    .tm__quotes { flex-direction: column; gap: 8px; }
+    .tm__quote, .tm__quote:first-child {
+      gap: 14px; padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line);
+    }
+    .tm__quote:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 767px) {
+    .tm__inner { padding-block: 56px 40px; }
+    .tm__text { font-size: 20px; line-height: 31px; letter-spacing: 0; }
+  }
+</style>

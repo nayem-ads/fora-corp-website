@@ -1,4 +1,129 @@
 ---
-// STUB — replaced by section agent
+// Figma V4: desktop 20:2 · mobile 29:56
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import photo from '../../assets/photos/worker-mask-drill.jpg';
+
+const crews = [
+  ['Facade rehabilitation', 'Masonry work', 'Structural repairs', 'Brick repointing', 'Parapet construction and restoration', 'Lintel and structural beam installation', 'Structural welding'],
+  ['Exterior joint sealing', 'Waterproofing', 'Roofing', 'Balcony restoration', 'Stone work and stone cleaning', 'Demolition', 'Suspended scaffolding installation'],
+];
+// Placeholders from the Figma file; the client supplies the real figures.
+const stats = [
+  { value: '[00]', label: '[Years in business]' },
+  { value: '[000]', label: '[Buildings restored]' },
+  { value: '[00]', label: '[Crew members]' },
+];
 ---
-<section class="container section"><h2 class="t-h2">About</h2></section>
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="container about__row">
+    <figure class="about__photo" data-reveal>
+      <Picture
+        src={photo}
+        formats={['avif', 'webp']}
+        widths={[360, 520, 720, 1040]}
+        sizes="(min-width: 1440px) 520px, (min-width: 768px) 36vw, 100vw"
+        alt="FORA Corp worker in a hard hat and respirator drilling into brick at 282 Cabrini Boulevard"
+        class="about__img"
+      />
+      <figcaption class="about__caption">
+        <span class="about__caption-k">On site</span>
+        <span class="about__caption-v">282 Cabrini Boulevard</span>
+      </figcaption>
+    </figure>
+
+    <div class="about__copy">
+      <div class="about__main" data-reveal>
+        <h2 id="about-title" class="about__title t-h2">
+          <span>Exterior building restoration,</span>
+          <span>start to finish.</span>
+        </h2>
+        <p class="about__lead">
+          FORA Corp specializes in exterior building restoration. Our services include facade rehabilitation, masonry work and structural repairs, as well as roofing, waterproofing and suspended scaffolding installation.
+        </p>
+        <div class="about__caps">
+          <h3 class="about__caps-title">What our crews do</h3>
+          <div class="bullets">
+            {crews.map((col) => (
+              <ul class="bullets__col" role="list">
+                {col.map((item) => <li>{item}</li>)}
+              </ul>
+            ))}
+          </div>
+        </div>
+        <a class="btn btn--ghost about__btn" href="/about/">
+          <span class="btn__label">About FORA<Icon name="arrow" /></span>
+        </a>
+      </div>
+
+      <dl class="about__stats">
+        {stats.map((s) => (
+          <div class="stat">
+            <dt class="stat__label">{s.label}</dt>
+            <dd class="stat__value">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { background: var(--white); padding-block: 48px 96px; }
+  .about__row { display: grid; grid-template-columns: minmax(0, 520fr) minmax(0, 656fr); column-gap: clamp(40px, 7.2vw, 104px); align-items: stretch; }
+
+  /* Photo (24:3) */
+  .about__photo { position: relative; aspect-ratio: 520 / 712; overflow: hidden; background: var(--mist); }
+  .about__photo :global(picture) { position: absolute; inset: 0; }
+  .about__photo :global(.about__img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+  .about__caption {
+    position: absolute; left: 0; bottom: 0; display: flex; flex-direction: column; gap: 2px;
+    padding: 14px 20px; background: var(--white); font-size: 14px; white-space: nowrap;
+  }
+  .about__caption-k { color: var(--stone); line-height: 21px; }
+  .about__caption-v { color: var(--ink); line-height: 20px; font-weight: 500; }
+
+  /* Copy (24:7) */
+  .about__copy { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-width: 0; }
+  .about__main { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .about__title { color: var(--forest); }
+  .about__title span { display: block; }
+  .about__lead { font-size: 20px; line-height: 31px; }
+  .about__caps { display: flex; flex-direction: column; gap: 14px; width: 100%; padding-top: 8px; }
+  .about__caps-title { font-size: 14px; line-height: 20px; font-weight: 500; }
+
+  .bullets { display: flex; gap: 24px; }
+  .bullets__col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .bullets__col li { position: relative; padding-left: 16px; font-size: 14px; line-height: 21px; }
+  .bullets__col li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--leaf); }
+
+  .about__btn { margin-top: 28px; }
+  .about__btn .btn__label { gap: 10px; padding-inline: 22px; }
+  .about__btn .btn__label :global(svg) { transition: transform 200ms ease; }
+  .about__btn:hover .btn__label :global(svg) { transform: translateX(3px); }
+
+  /* Stats (24:72) */
+  .about__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+  .stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 20px 24px 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .stat:first-child { padding-left: 0; border-left: 0; }
+  .stat__value { margin: 0; color: var(--forest); font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.015em; }
+  .stat__label { color: var(--stone); font-size: 14px; line-height: 21px; }
+
+  /* Mobile (29:56) */
+  @media (max-width: 767px) {
+    .about { padding-block: 20px 56px; }
+    .about__row { grid-template-columns: 1fr; row-gap: 24px; }
+    .about__photo { aspect-ratio: auto; height: 360px; }
+    .about__photo :global(.about__img) { object-position: 50% 18%; }
+    .about__caption { padding: 12px 16px; }
+    .about__copy { gap: 24px; }
+    .about__main { gap: 0; }
+    .about__lead { margin-top: 16px; font-size: 17px; line-height: 27px; }
+    .about__caps { margin-top: 24px; padding-top: 0; }
+    .bullets { gap: 16px; }
+    .about__btn { margin-top: 24px; }
+    .stat { padding: 16px 10px 0 12px; }
+    .stat:first-child { padding-left: 0; }
+    .stat__value { font-size: 24px; line-height: 30px; letter-spacing: -0.01em; }
+  }
+</style>

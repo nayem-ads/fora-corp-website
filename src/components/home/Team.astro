@@ -1,4 +1,45 @@
 ---
-// STUB — replaced by section agent
+// Figma: desktop 23:2 "Team (placeholders)", mobile 30:214.
+// Portraits and names are client placeholders; keep the bracketed copy until the client supplies them.
+const PEOPLE = Array.from({ length: 4 }, () => ({ name: '[Name Surname]', role: '[Role]' }));
 ---
-<section class="container section"><h2 class="t-h2">Team</h2></section>
+<section id="team" class="team bg-bone" aria-labelledby="team-title">
+  <div class="container">
+    <h2 id="team-title" class="t-h2 text-forest" data-reveal>Meet our management</h2>
+    <ul class="people" role="list">
+      {PEOPLE.map((p) => (
+        <li class="person" data-reveal>
+          <div class="placeholder portrait" role="img" aria-label="Portrait photo to come">
+            <span class="t-label">Photo to come</span>
+            <span class="t-small ratio">Portrait, 4:5</span>
+          </div>
+          <div class="meta">
+            <h3 class="t-h4">{p.name}</h3>
+            <p class="t-small text-stone">{p.role}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .team { padding-block: 96px; }
+  .team .container { display: flex; flex-direction: column; gap: 48px; }
+  .people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; }
+  .person { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .portrait { aspect-ratio: 4 / 5; width: 100%; border-radius: var(--radius); }
+  .portrait .t-label { line-height: 20px; }
+  .meta { display: flex; flex-direction: column; gap: 2px; }
+  .meta h3 { color: var(--ink); }
+
+  @media (max-width: 899px) {
+    .people { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 24px; }
+  }
+  @media (max-width: 767px) {
+    .team { padding-block: 56px; }
+    .team .container { gap: 24px; }
+    .person { gap: 12px; }
+    .ratio { display: none; }
+  }
+</style>

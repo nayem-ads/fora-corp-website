@@ -1,4 +1,42 @@
 ---
-// STUB — replaced by section agent
+// Figma: desktop 23:33 "Suppliers", mobile 30:243. Logos are client placeholders ("Logo to come").
+const SUPPLIERS = ['Siplast', 'Kemper', 'Twone Stone', 'Cathedral Stone', 'White Cap', 'Extech'];
 ---
-<section class="container section"><h2 class="t-h2">Suppliers</h2></section>
+<section id="suppliers" class="suppliers" aria-labelledby="suppliers-title">
+  <div class="container row">
+    <h2 id="suppliers-title" class="t-h2 text-forest" data-reveal>Materials from suppliers we trust</h2>
+    <ul class="plates" role="list">
+      {SUPPLIERS.map((name) => (
+        <li class="plate" data-reveal>
+          <span class="t-h4">{name}</span>
+          <span class="t-small text-stone">Logo to come</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .suppliers { background: var(--white); padding-block: 96px; }
+  .row { display: flex; align-items: center; gap: 104px; }
+  .row h2 { flex: 0 0 410px; }
+  .plates { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+  .plate {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    height: 128px; padding-inline: 12px; background: var(--bone); border-radius: var(--radius); text-align: center;
+  }
+  .plate .t-h4 { color: var(--ink); }
+
+  @media (max-width: 1199px) {
+    .row { flex-direction: column; align-items: stretch; gap: 32px; }
+    .row h2 { flex: none; max-width: 410px; }
+    .plates { flex: none; }
+  }
+  @media (max-width: 767px) {
+    .suppliers { padding-block: 56px; }
+    .row { gap: 24px; }
+    .row h2 { max-width: none; }
+    .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .plate { height: 96px; gap: 2px; padding-inline: 8px; }
+  }
+</style>

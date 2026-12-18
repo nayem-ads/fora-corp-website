@@ -1,4 +1,182 @@
 ---
-// STUB — replaced by section agent
+// Figma: desktop 23:57 "Contact", mobile 30:267. The form is the page's only #estimate.
+import Icon from '../Icon.astro';
+import FormHiddenFields from '../FormHiddenFields.astro';
+import { SITE, SERVICES, BOROUGHS, FORM_ENDPOINT } from '../../data/site';
+
+const SERVICE_OPTIONS = [...SERVICES.map((s) => s.label), 'Not sure yet'];
 ---
-<section class="container section"><h2 class="t-h2">Contact</h2></section>
+<section id="contact" class="contact bg-forest" aria-labelledby="contact-title">
+  <div class="container grid">
+    <div class="head" data-reveal>
+      <h2 id="contact-title" class="t-h2">Tell us about<br /> your building.</h2>
+      <p class="lead">Free estimates on every job. For emergency repairs, call the office.</p>
+    </div>
+
+    <div class="details">
+      <a class="phone" href={SITE.phoneHref}>{SITE.phone}</a>
+      <a class="email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <p class="address">{SITE.address.full}</p>
+    </div>
+
+    <div class="area">
+      <p class="t-h4">{SITE.serviceArea}</p>
+      <ul class="boroughs" role="list">
+        {BOROUGHS.map((b) => <li>{b}</li>)}
+      </ul>
+    </div>
+
+    <form id="estimate" class="card" action={FORM_ENDPOINT} method="POST" data-estimate-form aria-labelledby="estimate-title" data-reveal>
+      <FormHiddenFields source="Home page" />
+      <h3 id="estimate-title" class="t-h3 text-forest">Request a free estimate</h3>
+
+      <div class="fields">
+        <div class="field" data-field>
+          <input id="est-first" name="First name" type="text" placeholder="First name" autocomplete="given-name" required aria-describedby="est-first-err" />
+          <label for="est-first">First name</label>
+          <p id="est-first-err" class="err" data-error hidden></p>
+        </div>
+        <div class="field" data-field>
+          <input id="est-last" name="Last name" type="text" placeholder="Last name" autocomplete="family-name" />
+          <label for="est-last">Last name</label>
+        </div>
+        <div class="field" data-field>
+          <input id="est-email" name="Email" type="email" placeholder="Email" autocomplete="email" inputmode="email" required aria-describedby="est-email-err" />
+          <label for="est-email">Email</label>
+          <p id="est-email-err" class="err" data-error hidden></p>
+        </div>
+        <div class="field" data-field>
+          <input id="est-phone" name="Phone" type="tel" placeholder="Phone" autocomplete="tel" inputmode="tel" required aria-describedby="est-phone-err" />
+          <label for="est-phone">Phone</label>
+          <p id="est-phone-err" class="err" data-error hidden></p>
+        </div>
+        <div class="field field--select field--full" data-field>
+          <select id="est-service" name="Service needed" data-service-select>
+            <option value="">Service needed</option>
+            {SERVICE_OPTIONS.map((label) => <option value={label}>{label}</option>)}
+          </select>
+          <label for="est-service">Service needed</label>
+          <Icon name="chevron" size={18} class="chev" />
+        </div>
+        <div class="field field--full" data-field>
+          <input id="est-address" name="Building address" type="text" placeholder="Building address" autocomplete="street-address" />
+          <label for="est-address">Building address</label>
+        </div>
+        <div class="field field--area field--full" data-field>
+          <textarea id="est-need" name="What does the building need?" placeholder="What does the building need?" rows="4"></textarea>
+          <label for="est-need">What does the building need?</label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block submit">
+        <span class="btn__label"><span data-label>Request a free estimate</span></span>
+        <span class="btn__arrow" aria-hidden="true"><Icon name="arrow" /></span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/forms';
+  import { SERVICES } from '../../data/site';
+
+  // Any "Request an estimate" link tagged data-service preselects that service before the jump to #estimate.
+  const LABELS: Record<string, string> = Object.fromEntries(SERVICES.map((s) => [s.id, s.label]));
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[data-service]');
+    const value = link ? LABELS[link.dataset.service ?? ''] : undefined;
+    const select = document.querySelector<HTMLSelectElement>('#estimate [data-service-select]');
+    if (!value || !select) return;
+    select.value = value;
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+</script>
+
+<style>
+  .contact { padding-block: 96px; }
+
+  /* Desktop: details column (head / details / area, spaced like Figma's space-between) + 640px form card */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 536fr) minmax(0, 640fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 'head form' 'details form' 'area form';
+    column-gap: clamp(56px, 7.222vw, 104px);
+  }
+  .head { grid-area: head; display: flex; flex-direction: column; gap: 20px; }
+  .lead { font-size: 20px; line-height: 31px; }
+  .details { grid-area: details; align-self: center; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-block: 24px; }
+  .phone { font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.015em; }
+  .email { font-size: 20px; line-height: 31px; }
+  .phone, .email { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .phone:hover, .email:hover { text-decoration: underline; }
+  .address { font-size: 17px; line-height: 27px; }
+  .area { grid-area: area; display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--white); }
+  .boroughs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, auto); grid-auto-flow: column;
+    column-gap: 24px; row-gap: 6px; margin: 0; font-size: 17px; line-height: 27px;
+  }
+
+  /* Form card */
+  .card { grid-area: form; display: flex; flex-direction: column; gap: 32px; padding: 48px; background: var(--white); color: var(--ink); border-radius: var(--radius); }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .field--full { grid-column: 1 / -1; }
+  .field { position: relative; }
+  .field input, .field select, .field textarea {
+    display: block; width: 100%; height: 54px; margin: 0; padding: 0 16px;
+    background: var(--mist); border: 0; border-radius: var(--radius); color: var(--ink);
+    font-size: 16px; line-height: 21px; outline: 0; transition: padding-top 120ms ease;
+  }
+  .field ::placeholder { color: var(--stone); opacity: 1; font-size: 14px; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--forest); outline-offset: 0; }
+  .field [aria-invalid='true'] { outline: 2px solid #b42318; outline-offset: 0; }
+
+  /* Placeholder is the resting hint (as in Figma); the real label rises above the value once typing starts. */
+  .field label {
+    position: absolute; left: 16px; top: 7px; font-size: 12px; line-height: 16px; color: var(--stone);
+    pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity 120ms ease, transform 120ms ease;
+  }
+  .field input:focus, .field input:not(:placeholder-shown) { padding-top: 18px; }
+  .field input:focus::placeholder, .field textarea:focus::placeholder { color: transparent; }
+  .field :is(input, textarea):is(:focus, :not(:placeholder-shown)) ~ label { opacity: 1; transform: none; }
+
+  .field--area textarea { height: 132px; padding-top: 14px; padding-bottom: 12px; resize: vertical; min-height: 96px; }
+  .field--area textarea:focus, .field--area textarea:not(:placeholder-shown) { padding-top: 26px; }
+
+  .field--select select { appearance: none; -webkit-appearance: none; padding-right: 48px; cursor: pointer; }
+  .field--select:has(option[value='']:checked) select { color: var(--stone); font-size: 14px; }
+  .field--select:not(:has(option[value='']:checked)) select { padding-top: 18px; }
+  .field--select:not(:has(option[value='']:checked)) label { opacity: 1; transform: none; }
+  .field--select option { color: var(--ink); }
+  .field :global(.chev) { position: absolute; right: 16px; top: 18px; color: var(--stone); pointer-events: none; }
+
+  .err { margin-top: 6px; font-size: 14px; line-height: 20px; color: #b42318; }
+
+  .submit { height: 56px; margin-top: -20px; padding: 0; }
+  .submit .btn__arrow { width: 56px; }
+  .submit[aria-disabled='true'] { opacity: 0.8; cursor: progress; }
+
+  /* Stack below 1024: Figma mobile order (head, form, details, area) */
+  @media (max-width: 1023px) {
+    .grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: 'head' 'form' 'details' 'area'; row-gap: 32px; }
+    .details { padding-block: 0; }
+    .card { max-width: 640px; }
+  }
+  @media (max-width: 767px) {
+    .contact { padding-block: 56px; }
+    .head { gap: 14px; }
+    .lead { font-size: 17px; line-height: 27px; }
+    .details { gap: 6px; }
+    .phone { font-size: 30px; line-height: 35px; }
+    .email { font-size: 17px; line-height: 27px; }
+    .address { font-size: 14px; line-height: 21px; }
+    .area { gap: 14px; padding-top: 20px; }
+    .boroughs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: 16px; }
+    .card { gap: 28px; padding: 24px; max-width: none; }
+    .fields { grid-template-columns: minmax(0, 1fr); }
+    .email { padding-block: 9px; margin-block: -9px; }
+    .phone { padding-block: 5px; margin-block: -5px; }
+    .field--area textarea { height: 120px; }
+    .submit { margin-top: -16px; }
+  }
+</style>

@@ -1,4 +1,196 @@
 ---
-// STUB — replaced by section agent
+// Figma V4: desktop 20:22 · mobile 29:139
+import { Picture } from 'astro:assets';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { SITE } from '../../data/site';
+import facadePhoto from '../../assets/photos/rig-workers-brick.jpg';
+import roofPhoto from '../../assets/photos/roof-aerial.jpg';
+import consultPhoto from '../../assets/photos/facade-grid-lookup.jpg';
+
+type Service = {
+  id: 'facade' | 'garage' | 'roofing' | 'consultation';
+  title: string;
+  text: string;
+  list?: string[][];
+  photo?: ImageMetadata;
+  alt?: string;
+  layout: 'wide' | 'card';
+};
+
+const services: Service[] = [
+  {
+    id: 'facade', layout: 'wide', title: 'Facade restoration',
+    text: 'Brick, stone and joints take the weather first. We repoint brick, rebuild parapets, replace lintels, restore stone and seal exterior joints, so the wall keeps water out and stays where it belongs.',
+    list: [['Brick repointing', 'Parapet construction and restoration', 'Lintel installation'], ['Stone work and stone cleaning', 'Exterior joint sealing', 'Suspended scaffolding installation']],
+    photo: facadePhoto, alt: 'Two FORA Corp crew members on a suspended rig working on a brick facade at 288 Lexington Avenue',
+  },
+  {
+    id: 'garage', layout: 'wide', title: 'Parking garage restoration',
+    text: 'A garage carries traffic, water and salt every day. We handle the structural repairs and waterproofing that keep it in service.',
+    list: [['Structural repairs'], ['Waterproofing']],
+  },
+  {
+    id: 'roofing', layout: 'card', title: 'Roofing',
+    text: 'Roofing work and waterproofing, on its own or as part of a larger facade and parapet job.',
+    photo: roofPhoto, alt: 'Aerial view of a FORA Corp crew at the roof parapet of a brick building',
+  },
+  {
+    id: 'consultation', layout: 'card', title: 'Restoration consultations',
+    text: 'Not sure what the building needs? We look at the exterior and tell you what needs doing, and in what order.',
+    photo: consultPhoto, alt: 'Looking up at a restored stone and glass facade in Manhattan',
+  },
+];
+const wide = services.filter((s) => s.layout === 'wide');
+const cards = services.filter((s) => s.layout === 'card');
 ---
-<section class="container section"><h2 class="t-h2">Services</h2></section>
+<section id="services" class="services bg-bone" aria-labelledby="services-title">
+  <div class="container">
+    <div class="services__head" data-reveal>
+      <h2 id="services-title" class="services__title t-h2">What we restore</h2>
+      <p class="services__sub">Every service comes with a free estimate.</p>
+    </div>
+
+    <div class="services__panels">
+      {wide.map((s, i) => (
+        <article class:list={['svc', 'svc--wide', `svc--${s.id}`, i % 2 === 1 && 'svc--flip']} aria-labelledby={`svc-${s.id}`} data-reveal>
+          {s.photo ? (
+            <div class="svc__media">
+              <Picture
+                src={s.photo}
+                formats={['avif', 'webp']}
+                widths={[400, 640, 960, 1280]}
+                sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 100vw"
+                alt={s.alt ?? ''}
+                class="svc__img"
+              />
+            </div>
+          ) : (
+            <div class="svc__media svc__placeholder placeholder">
+              <span class="svc__placeholder-title">Photo to come</span>
+              <span>{s.title}</span>
+            </div>
+          )}
+          <div class="svc__body">
+            <div class="svc__top">
+              <div class="svc__text">
+                <h3 id={`svc-${s.id}`} class="svc__title">{s.title}</h3>
+                <p class="svc__desc">{s.text}</p>
+              </div>
+              {s.list && (
+                <div class="svc__list">
+                  {s.list.map((col) => (
+                    <ul role="list">{col.map((item) => <li>{item}</li>)}</ul>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div class="svc__actions">
+              <Button service={s.id} class="svc-cta" />
+              <a class="svc__call" href={SITE.phoneHref} data-cta="call"><Icon name="phone" />Call {SITE.phone}</a>
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <div class="services__pair">
+        {cards.map((s) => (
+          <article class:list={['svc', 'svc--card', `svc--${s.id}`]} aria-labelledby={`svc-${s.id}`} data-reveal>
+            <div class="svc__media">
+              {s.photo && (
+                <Picture
+                  src={s.photo}
+                  formats={['avif', 'webp']}
+                  widths={[400, 640, 960, 1280]}
+                  sizes="(min-width: 1440px) 628px, (min-width: 768px) 48vw, 100vw"
+                  alt={s.alt ?? ''}
+                  class="svc__img"
+                />
+              )}
+            </div>
+            <div class="svc__body">
+              <div class="svc__text">
+                <h3 id={`svc-${s.id}`} class="svc__title">{s.title}</h3>
+                <p class="svc__desc">{s.text}</p>
+              </div>
+              <div class="svc__actions">
+                <Button service={s.id} class="svc-cta" />
+                <a class="svc__call" href={SITE.phoneHref} data-cta="call"><Icon name="phone" />Call {SITE.phone}</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services { padding-block: 96px; }
+  .services__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; }
+  .services__title { color: var(--forest); }
+  .services__sub { color: var(--stone); font-size: 17px; line-height: 27px; }
+  .services__panels { display: flex; flex-direction: column; gap: 24px; margin-top: 48px; }
+  .services__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+
+  .svc { background: var(--white); border-radius: var(--radius); overflow: hidden; }
+  .svc__media { position: relative; overflow: hidden; background: var(--mist); }
+  .svc__media :global(picture) { position: absolute; inset: 0; }
+  .svc__media :global(.svc__img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .svc--facade .svc__media :global(.svc__img) { object-position: 50% 67%; }
+  .svc--roofing .svc__media :global(.svc__img) { object-position: 50% 17%; }
+
+  .svc__placeholder { gap: 6px; white-space: nowrap; background: var(--sage); }
+  .svc__placeholder-title { color: var(--forest); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.005em; }
+
+  .svc__title { color: var(--forest); font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.015em; }
+  .svc__desc { font-size: 17px; line-height: 27px; }
+  .svc__text { display: flex; flex-direction: column; gap: 16px; }
+
+  .svc__list { display: flex; gap: 24px; margin-top: 36px; }
+  .svc__list ul { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .svc__list li { position: relative; padding-left: 16px; font-size: 14px; line-height: 21px; }
+  .svc__list li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--leaf); }
+
+  .svc__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  .svc__call { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--forest); font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+  .svc__call :global(svg) { flex: none; }
+  .svc__call:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+
+  /* Wide panels (26:30 / 26:75): 640px media + content, 440 tall */
+  .svc--wide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 440px; }
+  .svc--flip .svc__media { order: 2; }
+  .svc--wide .svc__body { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 48px; }
+
+  /* Secondary cards (26:107 / 26:124) */
+  .svc--card { display: flex; flex-direction: column; }
+  .svc--card .svc__media { height: 300px; }
+  .svc--card .svc__body { flex: 1; display: flex; flex-direction: column; gap: 28px; padding: 40px; }
+  .svc--card .svc__text { gap: 12px; }
+
+  /* Tablet: stack the wide panels */
+  @media (max-width: 1023px) {
+    .svc--wide { grid-template-columns: 1fr; min-height: 0; }
+    .svc--wide .svc__media { height: 320px; }
+    .svc--flip .svc__media { order: 0; }
+    .svc--wide .svc__body { padding: 40px; }
+  }
+
+  /* Mobile (29:139) */
+  @media (max-width: 767px) {
+    .services { padding-block: 56px; }
+    .services__head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .services__panels { gap: 16px; margin-top: 24px; }
+    .services__pair { grid-template-columns: 1fr; gap: 16px; }
+    .svc--wide .svc__media, .svc--card .svc__media { height: 220px; }
+    .svc--wide .svc__body, .svc--card .svc__body { gap: 20px; padding: 24px; }
+    .svc__top { display: flex; flex-direction: column; gap: 20px; }
+    .svc__title { font-size: 24px; line-height: 30px; letter-spacing: -0.01em; }
+    .svc__text, .svc--card .svc__text { gap: 10px; }
+    .svc__list { flex-direction: column; gap: 8px; margin-top: 0; }
+    .svc__actions { flex-direction: column; align-items: stretch; gap: 16px; }
+    .svc__actions :global(.svc-cta) { display: flex; width: 100%; }
+    .svc__actions :global(.svc-cta .btn__label) { flex: 1; }
+    .svc__call { align-self: flex-start; min-height: 20px; padding-block: 12px; margin-block: -12px; }
+  }
+</style>

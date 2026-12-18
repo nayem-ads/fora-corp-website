@@ -1,4 +1,246 @@
 ---
-// STUB — replaced by section agent
+// Figma: desktop 21:2, mobile 30:2 + full-width mobile photo 30:158.
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import lexington from '../../assets/photos/lexington-288-rig.jpg';
+import cabrini from '../../assets/photos/building-netted.jpg';
+import morris from '../../assets/photos/workers-green-membrane.jpg';
+import manhattan from '../../assets/photos/courtyard-scaffold.jpg';
+import third from '../../assets/photos/worker-rooftop-aerial.jpg';
+import harness from '../../assets/photos/worker-harness-closeup.jpg';
+
+// `br` = Figma's forced desktop line break inside a scope item.
+const featured = {
+  title: '288 Lexington Avenue',
+  scope: [
+    ['Lintel installation'],
+    ['Demolition work'],
+    ['Exterior joint sealing and waterproofing'],
+    ['Brick repointing'],
+    ['Cleaning of the stone elements', 'framing the windows'],
+    ['Suspended scaffolding installation'],
+  ],
+};
+
+const projects = [
+  {
+    title: '282 Cabrini Boulevard', img: cabrini, pos: 'p-cabrini',
+    alt: 'Building at 282 Cabrini Boulevard wrapped in netting and scaffolding during restoration',
+    scope: ['Parapet construction and restoration', 'Exterior cladding installation', 'Exterior joint sealing and waterproofing', 'Brick repointing', 'Stone work', 'Roofing work'],
+  },
+  {
+    title: '635 Morris Avenue', img: morris, pos: 'p-low',
+    alt: 'Two FORA workers in hi-vis gear laying a green membrane at 635 Morris Avenue',
+    scope: ['Metal column and lintel installation', 'Structural welding', 'Brick laying and repointing', 'Exterior joint sealing', 'Roofing work', 'Suspended scaffolding installation'],
+  },
+  {
+    title: '494 Manhattan Avenue', img: manhattan, pos: 'p-mid',
+    alt: 'Scaffolding inside the light well of 494 Manhattan Avenue',
+    scope: ['Demolition work', 'Metal framing installation', 'Brick laying and repointing', 'Structural beam installation', 'Welding work'],
+  },
+  {
+    title: '556 Third Avenue', img: third, pos: 'p-low',
+    alt: 'Workers in helmets on a balcony high above the street at 556 Third Avenue',
+    scope: ['Balcony restoration, including repair of the balcony floors', 'Demolition work', 'Exterior painting and joint sealing', 'Formwork for rebuilding the balcony fronts', 'Suspended scaffolding installation'],
+  },
+];
 ---
-<section class="container section"><h2 class="t-h2">RecentWork</h2></section>
+<section id="projects" class="rw" aria-labelledby="rw-title">
+  <div class="container rw__inner">
+    <div class="rw__head">
+      <h2 id="rw-title" class="t-h2 text-forest" data-reveal>Recent work</h2>
+      <a href="#projects" class="btn btn--ghost rw__all rw__all--top">
+        <span class="btn__label">All projects<Icon name="arrow" /></span>
+      </a>
+    </div>
+
+    <article class="rw-feature" data-reveal>
+      <div class="photo rw-feature__photo">
+        <Picture
+          src={lexington}
+          formats={['avif', 'webp']}
+          widths={[400, 700, 846, 1200, 1692]}
+          sizes="(min-width: 1440px) 846px, (min-width: 1024px) 60vw, calc(100vw - 40px)"
+          alt="Suspended scaffold rig on the brick facade of 288 Lexington Avenue, seen from above the avenue"
+          loading="lazy"
+        />
+      </div>
+      <div class="rw-feature__card">
+        <div class="rw-feature__top">
+          <h3 class="t-h3">{featured.title}</h3>
+          <p class="t-label">Scope of work</p>
+          <ul role="list" class="rw-list rw-list--light">
+            {featured.scope.map((lines) => (
+              <li>{lines.length > 1 ? <>{lines[0]}<br class="rw-br" /> {lines[1]}</> : lines[0]}</li>
+            ))}
+          </ul>
+        </div>
+        <a href="#projects" class="rw-link" aria-label={`View project: ${featured.title}`}>View project</a>
+      </div>
+    </article>
+
+    <div class="rw-row" data-rw-row role="region" aria-label="More projects">
+      {projects.map((p) => (
+        <article class="rw-card">
+          <div class:list={['photo', 'rw-card__photo', p.pos]}>
+            <Picture
+              src={p.img}
+              formats={['avif', 'webp']}
+              widths={[302, 528, 604]}
+              sizes="(min-width: 1440px) 302px, (min-width: 1024px) 22vw, (min-width: 768px) 45vw, 264px"
+              alt={p.alt}
+              loading="lazy"
+            />
+          </div>
+          <div class="rw-card__body">
+            <h3 class="t-h4">{p.title}</h3>
+            <ul role="list" class="rw-list">
+              {p.scope.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="rw-dots" aria-hidden="true" data-rw-dots>
+      {projects.map((_, i) => <span class:list={[i === 0 && 'is-on']} />)}
+    </div>
+
+    <a href="#projects" class="btn btn--ghost rw__all rw__all--bottom">
+      <span class="btn__label">All projects<Icon name="arrow" /></span>
+    </a>
+  </div>
+
+  <div class="photo rw-mobile-photo">
+    <Picture
+      src={harness}
+      formats={['avif', 'webp']}
+      widths={[390, 780, 1170]}
+      sizes="100vw"
+      alt="FORA worker in a white helmet and safety harness on the rig at 288 Lexington Avenue"
+      loading="lazy"
+    />
+  </div>
+</section>
+
+<script>
+  // Mobile swipe row: keep the position bars in sync and make the row focusable only when it scrolls.
+  document.querySelectorAll<HTMLElement>('[data-rw-row]').forEach((row) => {
+    const dots = row.parentElement?.querySelectorAll<HTMLElement>('[data-rw-dots] span') ?? [];
+    const cards = row.children;
+    const sync = () => {
+      const scrolls = row.scrollWidth > row.clientWidth + 1;
+      if (scrolls) row.setAttribute('tabindex', '0');
+      else row.removeAttribute('tabindex');
+      if (!scrolls || !cards.length) return;
+      const step = (cards[1] as HTMLElement | undefined)
+        ? (cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft
+        : row.clientWidth;
+      let i = Math.round(row.scrollLeft / step);
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 2) i = cards.length - 1;
+      dots.forEach((d, n) => d.classList.toggle('is-on', n === i));
+    };
+    let raf = 0;
+    row.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+</script>
+
+<style>
+  .rw { background: var(--white); }
+  .photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .rw__inner { display: flex; flex-direction: column; gap: 48px; padding-block: 96px; }
+
+  .rw__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .rw__all .btn__label { gap: 10px; padding-inline: 22px; }
+  .rw__all--bottom { display: none; }
+
+  /* Featured project */
+  .rw-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 410px); gap: 24px; min-height: 480px; }
+  .rw-feature__photo { height: 480px; }
+  .rw-feature__photo :global(img) { object-position: 50% 55.6%; }
+  .rw-feature__card {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+    padding: 40px; background: var(--forest); color: var(--white); border-radius: var(--radius);
+  }
+  .rw-feature__top { display: flex; flex-direction: column; gap: 20px; }
+
+  .rw-link {
+    align-self: flex-start; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--white);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+    transition: text-decoration-thickness 200ms ease-out;
+  }
+  .rw-link:hover { text-decoration-thickness: 2.5px; }
+  .rw-link:focus-visible { outline-color: var(--white); }
+
+  /* Scope lists: 6px leaf square bullets */
+  .rw-list { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 21px; color: var(--stone); }
+  .rw-list li { position: relative; padding-left: 16px; }
+  .rw-list li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--leaf); }
+  .rw-list--light { color: var(--white); }
+
+  /* Project cards */
+  .rw-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .rw-card { display: flex; flex-direction: column; gap: 20px; }
+  .rw-card__photo { aspect-ratio: 302 / 226; }
+  .rw-card__body { display: flex; flex-direction: column; gap: 12px; }
+  .rw-card h3 { color: var(--ink); }
+  .p-cabrini :global(img) { object-position: 50% 34%; }
+  .p-low :global(img) { object-position: 50% 94%; }
+  .p-mid :global(img) { object-position: 50% 50%; }
+
+  /* Hover: photo scales to 103% */
+  .photo :global(img) { transition: transform 300ms ease-out; }
+  .rw-feature:hover .rw-feature__photo :global(img),
+  .rw-card:hover .rw-card__photo :global(img) { transform: scale(1.03); }
+
+  .rw-dots { display: none; }
+  .rw-mobile-photo { display: none; }
+
+  @media (max-width: 1199px) {
+    .rw-br { display: none; }
+  }
+  @media (max-width: 1023px) {
+    .rw-feature { grid-template-columns: 1fr; gap: 0; min-height: 0; border-radius: var(--radius); overflow: hidden; }
+    .rw-feature__photo { height: auto; aspect-ratio: 16 / 9; }
+    .rw-feature__card { border-radius: 0; }
+    .rw-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  }
+  @media (max-width: 767px) {
+    .rw__inner { gap: 24px; padding-block: 56px; }
+    .rw__all--top { display: none; }
+    .rw__all--bottom { display: flex; width: 100%; }
+    .rw__all--bottom .btn__label { flex: 1; justify-content: center; }
+
+    .rw-feature__photo { aspect-ratio: 350 / 250; }
+    .rw-feature__photo :global(img) { object-position: 50% 60.5%; }
+    .rw-feature__card { padding: 24px; gap: 16px; justify-content: flex-start; }
+    .rw-feature__top { gap: 16px; }
+    .rw-link { min-height: 44px; display: inline-flex; align-items: center; margin-block: -12px; }
+
+    /* Swipe row bleeds to the screen edges */
+    .rw-row {
+      display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+      margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .rw-row::-webkit-scrollbar { display: none; }
+    .rw-row:focus-visible { outline-offset: -2px; }
+    .rw-card { flex: 0 0 264px; gap: 16px; scroll-snap-align: start; }
+    .rw-card__photo { aspect-ratio: 264 / 198; }
+    .rw-card__body { gap: 10px; }
+
+    .rw-dots { display: flex; gap: 6px; }
+    .rw-dots span { width: 28px; height: 3px; background: var(--line); transition: background-color 200ms ease-out; }
+    .rw-dots span.is-on { background: var(--forest); }
+
+    .rw-mobile-photo { display: block; height: 320px; }
+    .rw-mobile-photo :global(img) { object-position: 50% 14.7%; }
+  }
+  @media (hover: none) {
+    .rw-feature:hover .rw-feature__photo :global(img),
+    .rw-card:hover .rw-card__photo :global(img) { transform: none; }
+  }
+</style>

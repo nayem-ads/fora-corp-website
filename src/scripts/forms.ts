@@ -15,16 +15,26 @@ function setError(field: HTMLElement, msg: string) {
   }
 }
 
+const REQUIRED_MSG: Record<string, string> = {
+  Phone: 'Add a phone number so we can call you back.',
+  Email: 'Add an email so we can send the estimate.',
+};
+
 function validate(el: HTMLInputElement | HTMLTextAreaElement): boolean {
   const v = el.value.trim();
   if (el.required && !v) {
-    setError(el, el.name === 'Phone' ? 'Add a phone number so we can call you back.' : 'Add your name so we know who to ask for.');
+    const label = el.closest('[data-field]')?.querySelector('label')?.textContent?.trim().toLowerCase();
+    setError(el, REQUIRED_MSG[el.name] ?? `Add your ${label || 'details'} so we know who to ask for.`);
+    return false;
+  }
+  if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+    setError(el, 'That email looks incomplete. Check it, e.g. name@company.com.');
     return false;
   }
   if (el.name === 'Phone' && v) {
     const digits = v.replace(/\D/g, '');
     if (digits.length < 10 || digits.length > 11) {
-      setError(el, 'That number looks short. Use the full 10 digits, e.g. 470-577-1546.');
+      setError(el, 'That number looks short. Use all 10 digits, e.g. 718 785-7003.');
       return false;
     }
   }
@@ -42,7 +52,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-estimat
   const next = form.querySelector<HTMLInputElement>('[data-next]');
   if (next) next.value = `${location.origin}/thank-you/`;
 
-  const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required], input[name="Phone"]');
+  const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required], input[name="Phone"], input[type="email"]');
   fields.forEach((el) => {
     el.addEventListener('blur', () => el.value && validate(el));
     el.addEventListener('input', () => el.getAttribute('aria-invalid') === 'true' && validate(el));
