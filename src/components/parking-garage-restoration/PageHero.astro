@@ -1,6 +1,8 @@
 ---
 // Figma V4 35:416 "Page hero" (desktop only; mobile follows home hero 29:17: media on top, forest copy below).
+import { Picture } from 'astro:assets';
 import Button from '../Button.astro';
+import photo from '../../assets/photos/garage-ceiling-breaker.jpg';
 ---
 <section class="ph" data-hero aria-labelledby="ph-title">
   <div class="ph__copy">
@@ -8,19 +10,26 @@ import Button from '../Button.astro';
       <ol role="list">
         <li><a href="/">Home</a></li>
         <li><a href="/#services">Services</a></li>
-        <li><span aria-current="page">Parking garage restoration</span></li>
+        <li><span aria-current="page">Structural parking repairs</span></li>
       </ol>
     </nav>
-    <h1 id="ph-title" class="ph__title"><span>Parking garage</span> <span>restoration</span></h1>
+    <h1 id="ph-title" class="ph__title"><span>Structural parking</span> <span>repairs</span></h1>
     <p class="ph__lead">A garage carries traffic, water and salt every day. We handle the structural repairs and waterproofing that keep it in service.</p>
     <div class="ph__actions">
       <Button service="garage" class="ph-cta" />
       <Button kind="call" variant="ghost-light" class="ph-call" />
     </div>
   </div>
-  <div class="ph__media placeholder" role="img" aria-label="Photo to come: parking garage restoration">
-    <span class="ph__ph-title">Photo to come</span>
-    <span>Parking garage restoration</span>
+  <div class="ph__media photo">
+    <Picture
+      src={photo}
+      formats={['avif', 'webp']}
+      widths={[400, 640, 960, 1200]}
+      sizes="(min-width: 1024px) 42vw, 100vw"
+      alt="Worker in a helmet and respirator breaking out concrete on a parking garage ceiling, with the reinforcing steel exposed"
+      loading="eager"
+      fetchpriority="high"
+    />
   </div>
 </section>
 
@@ -50,7 +59,8 @@ import Button from '../Button.astro';
   .ph__actions :global(.btn:focus-visible) { outline-color: var(--white); }
 
   /* Placeholder slot (35:417) until the client supplies a garage photo */
-  .ph__media { flex: 0 0 min(600px, 41.667%); gap: 6px; white-space: nowrap; }
+  .ph__media { flex: 0 0 min(600px, 41.667%); position: relative; overflow: hidden; }
+  .ph__media :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; }
   .ph__ph-title { color: var(--forest); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.005em; }
 
   /* Tablet: media on top, copy below (as the home hero) */

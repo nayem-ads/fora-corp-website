@@ -2,7 +2,7 @@
   "name": "fora-corp-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Website for FORA Corp — exterior building restoration in New York City.",
+  "description": "Website for FORA Restoration — exterior building restoration in New York City.",
   "type": "module",
   "engines": {
     "node": ">=22.23.4"

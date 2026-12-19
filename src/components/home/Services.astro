@@ -6,10 +6,10 @@ import Icon from '../Icon.astro';
 import { SITE, SERVICES } from '../../data/site';
 import facadePhoto from '../../assets/photos/rig-workers-brick.jpg';
 import roofPhoto from '../../assets/photos/roof-aerial.jpg';
-import consultPhoto from '../../assets/photos/facade-grid-lookup.jpg';
+import garagePhoto from '../../assets/photos/garage-ceiling-breaker.jpg';
 
 type Service = {
-  id: 'facade' | 'garage' | 'roofing' | 'consultation';
+  id: 'facade' | 'garage' | 'roofing';
   title: string;
   text: string;
   list?: string[][];
@@ -20,25 +20,22 @@ type Service = {
 
 const services: Service[] = [
   {
-    id: 'facade', layout: 'wide', title: 'Facade restoration',
+    id: 'facade', layout: 'wide', title: 'Building envelope',
     text: 'Brick, stone and joints take the weather first. We repoint brick, rebuild parapets, replace lintels, restore stone and seal exterior joints, so the wall keeps water out and stays where it belongs.',
     list: [['Brick repointing', 'Parapet construction and restoration', 'Lintel installation'], ['Stone work and stone cleaning', 'Exterior joint sealing', 'Suspended scaffolding installation']],
-    photo: facadePhoto, alt: 'Two FORA Corp crew members on a suspended rig working on a brick facade at 288 Lexington Avenue',
+    photo: facadePhoto, alt: 'Two FORA Restoration crew members on a suspended rig working on a brick facade',
   },
   {
-    id: 'garage', layout: 'wide', title: 'Parking garage restoration',
+    id: 'garage', layout: 'wide', title: 'Structural parking repairs',
     text: 'A garage carries traffic, water and salt every day. We handle the structural repairs and waterproofing that keep it in service.',
     list: [['Structural repairs'], ['Waterproofing']],
+    photo: garagePhoto, alt: 'Worker in a helmet and respirator breaking out concrete on a parking garage ceiling, with the reinforcing steel exposed',
   },
   {
-    id: 'roofing', layout: 'card', title: 'Roofing',
+    id: 'roofing', layout: 'wide', title: 'Waterproofing & roofing',
     text: 'Roofing work and waterproofing, on its own or as part of a larger facade and parapet job.',
-    photo: roofPhoto, alt: 'Aerial view of a FORA Corp crew at the roof parapet of a brick building',
-  },
-  {
-    id: 'consultation', layout: 'card', title: 'Restoration consultations',
-    text: 'Not sure what the building needs? We look at the exterior and tell you what needs doing, and in what order.',
-    photo: consultPhoto, alt: 'Looking up at a restored stone and glass facade in Manhattan',
+    list: [['Roofing work', 'Waterproofing'], ['Parapet construction and restoration', 'Exterior joint sealing']],
+    photo: roofPhoto, alt: 'Aerial view of a FORA Restoration crew at the roof parapet of a brick building',
   },
 ];
 const hrefOf = (id: Service['id']) => SERVICES.find((x) => x.id === id)?.href ?? '#services';
@@ -48,7 +45,7 @@ const cards = services.filter((s) => s.layout === 'card');
 <section id="services" class="services bg-bone" aria-labelledby="services-title">
   <div class="container">
     <div class="services__head" data-reveal>
-      <h2 id="services-title" class="services__title t-h2">What we restore</h2>
+      <h2 id="services-title" class="services__title t-h2">Services</h2>
       <p class="services__sub">Every service comes with a free estimate.</p>
     </div>
 
@@ -94,7 +91,7 @@ const cards = services.filter((s) => s.layout === 'card');
         </article>
       ))}
 
-      <div class="services__pair">
+      <div class:list={['services__pair', cards.length === 0 && 'is-empty']}>
         {cards.map((s) => (
           <article class:list={['svc', 'svc--card', `svc--${s.id}`]} aria-labelledby={`svc-${s.id}`} data-reveal>
             <div class="svc__media">
@@ -127,6 +124,8 @@ const cards = services.filter((s) => s.layout === 'card');
 </section>
 
 <style>
+  .services__pair.is-empty { display: none; }
+  .svc--garage :global(.svc__img) { object-position: 60% 62%; }
   .services { padding-block: 96px; }
   .services__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; }
   .services__title { color: var(--forest); }

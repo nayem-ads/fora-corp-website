@@ -8,7 +8,7 @@ import Band from '../components/facade-restoration/Band.astro';
 import Projects from '../components/facade-restoration/Projects.astro';
 import Steps from '../components/facade-restoration/Steps.astro';
 import Contact from '../components/home/Contact.astro';
-import { SITE, BOROUGHS } from '../data/site';
+import { SITE, AREA_SERVED } from '../data/site';
 
 const work = [
   { title: 'Brick repointing', text: 'Worn mortar is ground out and the joints are repointed, so the wall sheds water again.' },
@@ -23,7 +23,7 @@ const faqs = [
   { title: 'Do you charge for an estimate?', text: 'No. Tell us about the building, we look at the exterior and price the work at no cost.' },
   { title: 'Is the work under warranty?', text: 'Yes. We stand behind our work with a warranty. Ask for the terms with your estimate.' },
   { title: 'Do you take emergency repairs?', text: `Yes. When a facade, parapet or roof can’t wait, call the office on ${SITE.phone}.` },
-  { title: 'Where do you work?', text: 'All five New York City boroughs and Connecticut. Our office is in the Bronx.' },
+  { title: 'Where do you work?', text: 'Across the Tri-State Area. Our office is in the Bronx.' },
   { title: 'Are you licensed and insured?', text: '[NYC DOB licence no.] and [Insurance carrier]. Details to come from the client.' },
   { title: 'Can you price from an inspection report?', text: 'Yes. Send the report with your request and we price the repairs it lists.' },
 ];
@@ -35,18 +35,18 @@ const schema = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
-      { '@type': 'ListItem', position: 2, name: 'Facade restoration', item: pageUrl },
+      { '@type': 'ListItem', position: 2, name: 'Building envelope', item: pageUrl },
     ],
   },
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: 'Facade restoration',
-    serviceType: 'Facade restoration',
+    name: 'Building envelope',
+    serviceType: 'Building envelope and facade restoration',
     url: pageUrl,
     description: 'Brick repointing, parapet construction and restoration, lintel installation, stone work and cleaning, exterior joint sealing and waterproofing, and suspended scaffolding installation.',
     provider: { '@id': new URL('/#business', Astro.site).href },
-    areaServed: BOROUGHS.map((b) => ({ '@type': b === 'Connecticut' ? 'State' : 'City', name: b === 'Connecticut' ? b : `${b}, NY` })),
+    areaServed: AREA_SERVED,
   },
   {
     '@context': 'https://schema.org',
@@ -61,8 +61,8 @@ const schema = [
 ];
 ---
 <Base
-  title="Facade Restoration in New York City | FORA Corp"
-  description="Brick repointing, parapet rebuilds, lintel replacement, stone work and joint sealing for NYC buildings. Free estimates in all five boroughs and Connecticut."
+  title="Building Envelope and Facade Restoration, NYC | FORA Restoration"
+  description="Brick repointing, parapet rebuilds, lintel replacement, stone work and joint sealing for NYC buildings. Free estimates across the Tri-State Area."
   schema={schema}
 >
   <PageHero />
@@ -72,5 +72,5 @@ const schema = [
   <Projects />
   <Steps />
   <Tiles id="faq-title" title="Questions owners ask" items={faqs} tone="white" />
-  <Contact source="Facade restoration page" service="Facade restoration" />
+  <Contact source="Building envelope page" service="Building envelope" />
 </Base>

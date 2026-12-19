@@ -3,39 +3,26 @@
 // Desktop rows alternate photo / detail / scope ↔ scope / detail / photo. Mobile: photo pair, then the scope card.
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import lexington from '../../assets/photos/lexington-288-rig.jpg';
-import lexingtonDetail from '../../assets/photos/worker-harness-closeup.jpg';
 import cabrini from '../../assets/photos/building-netted.jpg';
 import cabriniDetail from '../../assets/photos/worker-mask-drill.jpg';
-import morris from '../../assets/photos/workers-green-membrane.jpg';
-import morrisDetail from './photos/worker-red-helmet-drill.jpg';
+import balcony from '../../assets/photos/balcony-coating-21st.jpg';
+import garage from '../../assets/photos/garage-ceiling-breaker.jpg';
+import garageDetail from '../../assets/photos/garage-ceiling-grinding.jpg';
 import manhattan from '../../assets/photos/courtyard-scaffold.jpg';
 import manhattanDetail from './photos/worker-plywood-brick.jpg';
 import third from '../../assets/photos/worker-rooftop-aerial.jpg';
 import thirdDetail from './photos/steel-frame-snow.jpg';
 
 interface Shot { src: ImageMetadata; alt: string; crop?: 'y30' | 'y50' | 'y99' }
-interface Project { name: string; scope: string[]; photo: Shot; detail: Shot }
+interface Project { name: string; scope: string[]; photo: Shot; detail?: Shot }
 
 // object-position reproduces the Figma crop of each 520×460 frame (portrait originals offset vertically).
 const projects: Project[] = [
-  {
-    name: '288 Lexington Avenue',
-    scope: ['Lintel installation', 'Demolition work', 'Exterior joint sealing and waterproofing', 'Brick repointing', 'Cleaning of the stone elements framing the windows', 'Suspended scaffolding installation'],
-    photo: { src: lexington, alt: '288 Lexington Avenue, a brick apartment building with a suspended rig on its facade above the avenue' },
-    detail: { src: lexingtonDetail, alt: 'FORA Corp worker in a white helmet and harness working from the rig at 288 Lexington Avenue' },
-  },
   {
     name: '282 Cabrini Boulevard',
     scope: ['Parapet construction and restoration', 'Exterior cladding installation', 'Exterior joint sealing and waterproofing', 'Brick repointing', 'Stone work', 'Roofing work'],
     photo: { src: cabrini, alt: '282 Cabrini Boulevard wrapped in safety netting during exterior restoration', crop: 'y30' },
     detail: { src: cabriniDetail, alt: 'Worker in a yellow helmet and respirator drilling brick at 282 Cabrini Boulevard' },
-  },
-  {
-    name: '635 Morris Avenue',
-    scope: ['Metal column and lintel installation', 'Structural welding', 'Brick laying and repointing', 'Exterior joint sealing', 'Roofing work', 'Suspended scaffolding installation'],
-    photo: { src: morris, alt: 'Two workers on a suspended rig against a brick wall with green membrane at 635 Morris Avenue', crop: 'y99' },
-    detail: { src: morrisDetail, alt: 'Worker in a red helmet drilling beside waterproofing membrane at 635 Morris Avenue' },
   },
   {
     name: '494 Manhattan Avenue',
@@ -46,8 +33,19 @@ const projects: Project[] = [
   {
     name: '556 Third Avenue',
     scope: ['Balcony restoration, including repair of the balcony floors', 'Demolition work', 'Exterior painting and joint sealing', 'Formwork for rebuilding the balcony fronts', 'Suspended scaffolding installation'],
-    photo: { src: third, alt: 'Two FORA Corp workers on a rig high above the street at 556 Third Avenue', crop: 'y99' },
+    photo: { src: third, alt: 'Two FORA Restoration workers on a rig high above the street at 556 Third Avenue', crop: 'y99' },
     detail: { src: thirdDetail, alt: 'Blue steel scaffold frame on a snowy rooftop at 556 Third Avenue' },
+  },
+  {
+    name: '30-40 21st Street',
+    scope: ['[Scope of work to come]'],
+    photo: { src: balcony, alt: 'Two workers in harnesses applying a grey coating to a balcony floor at 30-40 21st Street', crop: 'y50' },
+  },
+  {
+    name: 'Garages',
+    scope: ['Structural repairs', 'Waterproofing'],
+    photo: { src: garage, alt: 'Worker breaking out concrete on a parking garage ceiling with the reinforcing steel exposed', crop: 'y50' },
+    detail: { src: garageDetail, alt: 'Worker on a lift grinding a parking garage ceiling with a dust hose attached' },
   },
 ];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -56,7 +54,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   <div class="container fp__inner">
     <h2 id="fp-title" class="sr-only">Featured projects</h2>
     {projects.map((p, i) => (
-      <article class:list={['fp__item', i % 2 === 1 && 'fp__item--flip']} aria-labelledby={`fp-${slug(p.name)}`} data-reveal>
+      <article class:list={['fp__item', i % 2 === 1 && 'fp__item--flip', !p.detail && 'fp__item--single']} aria-labelledby={`fp-${slug(p.name)}`} data-reveal>
         <div class="fp__scope">
           <h3 id={`fp-${slug(p.name)}`} class="t-h3 text-forest">{p.name}</h3>
           <p class="t-label text-stone">Scope of work</p>
@@ -75,16 +73,18 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
             class={p.photo.crop ? `crop-${p.photo.crop}` : undefined}
           />
         </div>
+        {p.detail && (
         <div class="photo fp__photo fp__photo--detail">
           <Picture
-            src={p.detail.src}
+            src={p.detail!.src}
             formats={['avif', 'webp']}
             widths={[240, 400, 604]}
             sizes="(min-width: 1440px) 302px, (min-width: 1024px) 21vw, (min-width: 768px) 36vw, calc(36vw - 20px)"
-            alt={p.detail.alt}
+            alt={p.detail!.alt}
             loading="lazy"
           />
         </div>
+        )}
       </article>
     ))}
   </div>
@@ -103,6 +103,8 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   .fp__item--flip { grid-template-columns: minmax(0, 410fr) minmax(0, 302fr) minmax(0, 520fr); grid-template-areas: 'scope detail main'; }
   .fp__photo--main { grid-area: main; }
   .fp__photo--detail { grid-area: detail; }
+  .fp__item--single .fp__photo--main { grid-column: 1 / span 2; }
+  .fp__item--single.fp__item--flip .fp__photo--main { grid-column: 2 / span 2; }
   .fp__photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 300ms ease-out; }
   .fp__photo :global(.crop-y30) { object-position: 50% 30.5%; }
   .fp__photo :global(.crop-y50) { object-position: 50% 50%; }
@@ -143,5 +145,8 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     .fp__item--flip { gap: 12px; grid-template-columns: minmax(0, 64fr) minmax(0, 36fr); grid-template-rows: 240px auto; }
     .fp__scope { gap: 12px; padding: 24px 20px; }
     .fp__scope :global(.t-label) { margin-bottom: 2px; }
+  }
+  @media (max-width: 1023px) {
+    .fp__item--single.fp__item--flip .fp__photo--main { grid-column: 1 / span 2; }
   }
 </style>

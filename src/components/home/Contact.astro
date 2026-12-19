@@ -128,7 +128,7 @@ const headLines = heading.split('\n');
   .address { font-size: 17px; line-height: 27px; }
   .area { grid-area: area; display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--white); }
   .boroughs {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, auto); grid-auto-flow: column;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 24px; row-gap: 6px; margin: 0; font-size: 17px; line-height: 27px;
   }
 
@@ -186,7 +186,7 @@ const headLines = heading.split('\n');
     .email { font-size: 17px; line-height: 27px; }
     .address { font-size: 14px; line-height: 21px; }
     .area { gap: 14px; padding-top: 20px; }
-    .boroughs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: 16px; }
+    .boroughs { grid-template-columns: minmax(0, 1fr); column-gap: 16px; }
     .card { gap: 28px; padding: 24px; max-width: none; }
     .fields { grid-template-columns: minmax(0, 1fr); }
     .email { padding-block: 9px; margin-block: -9px; }

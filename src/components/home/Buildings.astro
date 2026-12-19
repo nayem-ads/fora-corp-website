@@ -2,8 +2,6 @@
 // Figma: desktop 21:168, mobile 30:183. Static photo wall (no motion per Figma notes).
 import { Picture } from 'astro:assets';
 import brickTrees from '../../assets/photos/brick-building-trees.jpg';
-import cornerWhite from '../../assets/photos/building-corner-white.jpg';
-import tallStreet from '../../assets/photos/building-tall-street.jpg';
 import church from '../../assets/photos/church-facade.jpg';
 import treesStreet from '../../assets/photos/building-trees-street.jpg';
 import towerStreet from '../../assets/photos/tower-street.jpg';
@@ -13,8 +11,6 @@ import towersLookup from '../../assets/photos/towers-lookup.jpg';
 // Order follows the Figma wall; mobile shows the first six.
 const photos = [
   { src: brickTrees, alt: 'Red brick apartment block behind bare street trees' },
-  { src: cornerWhite, alt: 'Pale corner apartment tower on a Manhattan intersection' },
-  { src: tallStreet, alt: 'Tall pale apartment building above parked cars and yellow cabs' },
   { src: church, alt: 'Brick church facade with arched windows' },
   { src: treesStreet, alt: 'Brick apartment buildings above a tree-lined street' },
   { src: towerStreet, alt: 'Tall brick tower rising above a busy street' },
@@ -25,7 +21,7 @@ const photos = [
 <section class="bw" aria-labelledby="bw-title">
   <div class="container bw__inner">
     <div class="bw__head">
-      <h2 id="bw-title" class="t-h2 text-forest" data-reveal>Buildings we’ve<br class="bw-br" /> worked on</h2>
+      <h2 id="bw-title" class="t-h2 text-forest" data-reveal>Featured projects</h2>
       <p class="t-body text-stone bw__intro" data-reveal>A few of the New York buildings our crews have restored.</p>
     </div>
     <ul role="list" class="bw__wall">
@@ -34,8 +30,8 @@ const photos = [
           <Picture
             src={p.src}
             formats={['avif', 'webp']}
-            widths={[338, 616]}
-            sizes="(min-width: 1440px) 308px, (min-width: 768px) 23vw, calc(50vw - 26px)"
+            widths={[338, 616, 832]}
+            sizes="(min-width: 1440px) 416px, (min-width: 768px) 31vw, calc(50vw - 26px)"
             alt={p.alt}
             loading="lazy"
           />
@@ -52,7 +48,7 @@ const photos = [
   .bw__intro { flex: 0 1 400px; }
   .bw-br { display: none; }
 
-  .bw__wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .bw__wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .bw__photo { aspect-ratio: 308 / 206; }
   .bw__photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
 

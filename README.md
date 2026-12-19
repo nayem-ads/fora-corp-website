@@ -1,6 +1,6 @@
-# FORA Corp — website
+# FORA Restoration — website
 
-Marketing site for FORA Corp (exterior building restoration, New York City). Built from the Figma
+Marketing site for FORA Restoration (exterior building restoration, New York City). Built from the Figma
 "V4 – Bryant" design (desktop 1440 + mobile 390). Home page first; inner pages follow.
 
 - **Stack:** Astro (static output) + plain CSS. No client framework, no tracking, no third-party scripts.

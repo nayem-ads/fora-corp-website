@@ -3,10 +3,14 @@
 import { Picture, getImage } from 'astro:assets';
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
-import { SITE, HERO_VIDEO } from '../../data/site';
+import { SITE, HERO_VIDEO, HERO_VIDEO_MOBILE } from '../../data/site';
+import mobilePoster from '../../assets/photos/hero-mobile-poster.jpg';
 import heroPhoto from '../../assets/photos/scaffold-brick-wide.jpg';
 
 const poster = HERO_VIDEO ? await getImage({ src: heroPhoto, width: 1920, format: 'webp' }) : null;
+// Phone-only film: the <source> carries a media query, so desktop never downloads it.
+const mobileFilm = !HERO_VIDEO && HERO_VIDEO_MOBILE ? HERO_VIDEO_MOBILE : null;
+const mPoster = mobileFilm ? await getImage({ src: mobilePoster, width: 780, format: 'webp' }) : null;
 
 const promises: { title: string; text: string; href?: string }[] = [
   { title: 'Emergency service', href: '/emergency-service/', text: 'When a facade, parapet or roof can’t wait, call the office. We take emergency exterior repairs.' },
@@ -14,21 +18,26 @@ const promises: { title: string; text: string; href?: string }[] = [
   { title: 'Free estimates', text: 'Tell us about the building. We look at the exterior and price the work at no cost.' },
 ];
 ---
-<section class="hero" data-hero aria-labelledby="hero-title">
+<section class:list={['hero', mobileFilm && 'hero--mvideo']} data-hero aria-labelledby="hero-title">
   <div class="hero__media">
     {HERO_VIDEO ? (
-      <video class="hero__video" data-hero-video src={HERO_VIDEO} poster={poster?.src} muted autoplay loop playsinline preload="auto" aria-label="FORA Corp crew restoring a brick facade from a suspended scaffold"></video>
+      <video class="hero__video" data-hero-video src={HERO_VIDEO} poster={poster?.src} muted autoplay loop playsinline preload="auto" aria-label="FORA Restoration crew restoring a brick facade from a suspended scaffold"></video>
     ) : (
       <Picture
         src={heroPhoto}
         formats={['avif', 'webp']}
         widths={[640, 960, 1280, 1920]}
         sizes="100vw"
-        alt="FORA Corp crew on a suspended scaffold restoring a red brick facade in New York"
+        alt="FORA Restoration crew on a suspended scaffold restoring a red brick facade in New York"
         loading="eager"
         fetchpriority="high"
         class="hero__img"
       />
+    )}
+    {mobileFilm && (
+      <video class="hero__mvideo" data-hero-video poster={mPoster?.src} muted autoplay loop playsinline preload="metadata" aria-label="Crew on a suspended rig working on a stone facade, filmed from the air">
+        <source src={mobileFilm} media="(max-width: 767px)" type="video/mp4" />
+      </video>
     )}
     <div class="hero__shade" aria-hidden="true"></div>
 
@@ -38,7 +47,7 @@ const promises: { title: string; text: string; href?: string }[] = [
         <span>for New York buildings.</span>
       </h1>
       <p class="hero__lead">
-        FORA Corp is a general contractor for exterior building restoration: facade rehabilitation, masonry and structural repairs, roofing, waterproofing and suspended scaffolding. We work in all five boroughs and Connecticut.
+        FORA Restoration is a general contractor for exterior building restoration: facade rehabilitation, masonry and structural repairs, roofing, waterproofing and suspended scaffolding. We work across the Tri-State Area.
       </p>
       <div class="hero__actions">
         <Button class="hero-cta" />
@@ -212,5 +221,13 @@ const promises: { title: string; text: string; href?: string }[] = [
       display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: none;
       background: var(--leaf); color: var(--ink); border-radius: var(--radius);
     }
+  }
+
+  /* Phone-only film (HERO_VIDEO_MOBILE) */
+  .hero__mvideo { display: none; }
+  @media (max-width: 767px) {
+    .hero--mvideo .hero__media :global(picture) { display: none; }
+    .hero--mvideo .hero__mvideo { display: block; width: 100%; height: 420px; object-fit: cover; object-position: 50% 50%; background: var(--deep); }
+    .hero--mvideo .hero__shade { inset: 280px 0 auto 0; }
   }
 </style>

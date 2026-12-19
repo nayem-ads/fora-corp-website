@@ -3,9 +3,8 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/emergency-service/PageHero.astro';
 import CallFirst from '../components/emergency-service/CallFirst.astro';
 import Tiles from '../components/emergency-service/Tiles.astro';
-import Band from '../components/emergency-service/Band.astro';
 import Contact from '../components/home/Contact.astro';
-import { BOROUGHS } from '../data/site';
+import { AREA_SERVED } from '../data/site';
 
 const site = Astro.site!;
 const pageUrl = new URL('/emergency-service/', site).href;
@@ -39,19 +38,18 @@ const schema = [
     description: 'Emergency repairs for loose brick or stone, cracked or leaning parapets and water coming in through a roof or exterior wall.',
     url: pageUrl,
     provider: { '@id': new URL('/#business', site).href },
-    areaServed: BOROUGHS.map((b) => ({ '@type': b === 'Connecticut' ? 'State' : 'City', name: b === 'Connecticut' ? b : `${b}, NY` })),
+    areaServed: AREA_SERVED,
   },
 ];
 ---
 <Base
-  title="Emergency Exterior Repairs in NYC | FORA Corp"
-  description="When a facade, parapet or roof can’t wait, call FORA Corp at 718 785-7003. Emergency exterior repairs in all five boroughs of New York City and Connecticut."
+  title="Emergency Exterior Repairs in NYC | FORA Restoration"
+  description="When a facade, parapet or roof can’t wait, call FORA Restoration at 718 785-7003. Emergency exterior repairs across the Tri-State Area."
   schema={schema}
 >
   <PageHero />
   <CallFirst />
   <Tiles id="when-title" heading="Call us when" items={callWhen} tone="bone" />
   <Tiles id="ready-title" heading="Have this ready when you call" items={haveReady} tone="white" />
-  <Band />
   <Contact source="Emergency service page" />
 </Base>

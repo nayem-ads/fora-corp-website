@@ -27,6 +27,7 @@ const TYPES = {
   '.ico': 'image/x-icon',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
+  '.mp4': 'video/mp4',
   '.webmanifest': 'application/manifest+json',
 };
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.svg', '.webmanifest']);
@@ -156,11 +157,28 @@ const server = createServer(async (req, res) => {
     }
     headers['Vary'] = 'Accept-Encoding';
   }
-  if (!encoder) headers['Content-Length'] = file.size;
+  // Byte ranges for media: iOS Safari will not play a video without them.
+  let range = null;
+  if (!encoder) {
+    headers['Accept-Ranges'] = 'bytes';
+    const m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || ''));
+    if (m && (m[1] || m[2])) {
+      let start = m[1] ? Number(m[1]) : Math.max(0, file.size - Number(m[2]));
+      let end = m[1] && m[2] ? Math.min(Number(m[2]), file.size - 1) : file.size - 1;
+      if (start >= file.size || start > end) {
+        return send(req, res, 416, { 'Content-Range': `bytes */${file.size}` }, '');
+      }
+      range = { start, end };
+      headers['Content-Range'] = `bytes ${start}-${end}/${file.size}`;
+      headers['Content-Length'] = end - start + 1;
+    } else {
+      headers['Content-Length'] = file.size;
+    }
+  }
 
-  res.writeHead(200, { ...baseHeaders(req), ...headers });
+  res.writeHead(range ? 206 : 200, { ...baseHeaders(req), ...headers });
   if (req.method === 'HEAD') return res.end();
-  const stream = createReadStream(file.path);
+  const stream = range ? createReadStream(file.path, range) : createReadStream(file.path);
   stream.on('error', () => res.destroy());
   (encoder ? stream.pipe(encoder) : stream).pipe(res);
 });

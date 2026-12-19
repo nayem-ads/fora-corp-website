@@ -2,15 +2,15 @@
 // Figma V4 Facade Restoration: desktop 35:137 "Projects". Mobile: swipe row, same pattern as home Recent work (30:2).
 import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
-import lexington from '../../assets/photos/rig-workers-brick.jpg';
+import manhattan from '../../assets/photos/courtyard-scaffold.jpg';
 import cabrini from '../../assets/photos/building-netted.jpg';
 import third from '../../assets/photos/worker-rooftop-aerial.jpg';
 
 const projects = [
   {
-    title: '288 Lexington Avenue', img: lexington, pos: 'p-lex',
-    alt: 'Two FORA workers on a suspended scaffold at the brick facade of 288 Lexington Avenue',
-    scope: ['Lintel installation', 'Demolition work', 'Exterior joint sealing and waterproofing', 'Brick repointing', 'Cleaning of the stone elements framing the windows', 'Suspended scaffolding installation'],
+    title: '494 Manhattan Avenue', img: manhattan, pos: 'p-lex',
+    alt: 'Scaffolding inside the light well of 494 Manhattan Avenue',
+    scope: ['Demolition work', 'Metal framing installation', 'Brick laying and repointing', 'Structural beam installation', 'Welding work'],
   },
   {
     title: '282 Cabrini Boulevard', img: cabrini, pos: 'p-cab',
@@ -26,7 +26,7 @@ const projects = [
 ---
 <section class="fp" aria-labelledby="fp-title">
   <div class="container fp__inner">
-    <h2 id="fp-title" class="t-h2 text-forest" data-reveal>Facade projects</h2>
+    <h2 id="fp-title" class="t-h2 text-forest" data-reveal>Building envelope projects</h2>
 
     <div class="fp-row" data-fp-row role="region" aria-label="Facade projects">
       {projects.map((p) => (

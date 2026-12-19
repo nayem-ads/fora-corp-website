@@ -3,7 +3,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import { SITE, SERVICE_MENU, BOROUGHS, NAV } from '../data/site';
-const order = ['About', 'Projects', 'Team', 'Suppliers', 'Contact'];
+const order = ['About', 'Projects', 'Suppliers', 'Contact'];
 const company = order.map((l) => NAV.find((n) => n.label === l)!).filter(Boolean);
 ---
 <footer class="footer">
@@ -31,10 +31,12 @@ const company = order.map((l) => NAV.find((n) => n.label === l)!).filter(Boolean
           <p class="t-label">Service area</p>
           <ul role="list">{BOROUGHS.map((b) => <li>{b}</li>)}</ul>
         </div>
-        <div class="footer__col">
-          <p class="t-label">Follow</p>
-          <ul role="list">{SITE.social.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
-        </div>
+        {SITE.social.length > 0 && (
+          <div class="footer__col">
+            <p class="t-label">Follow</p>
+            <ul role="list">{SITE.social.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+          </div>
+        )}
       </div>
     </div>
     <div class="footer__bottom">

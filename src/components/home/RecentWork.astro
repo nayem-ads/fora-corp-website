@@ -2,22 +2,21 @@
 // Figma: desktop 21:2, mobile 30:2 + full-width mobile photo 30:158.
 import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
-import lexington from '../../assets/photos/lexington-288-rig.jpg';
 import cabrini from '../../assets/photos/building-netted.jpg';
-import morris from '../../assets/photos/workers-green-membrane.jpg';
+import balcony from '../../assets/photos/balcony-coating-21st.jpg';
+import garage from '../../assets/photos/garage-ceiling-breaker.jpg';
 import manhattan from '../../assets/photos/courtyard-scaffold.jpg';
 import third from '../../assets/photos/worker-rooftop-aerial.jpg';
 import harness from '../../assets/photos/worker-harness-closeup.jpg';
 
 // `br` = Figma's forced desktop line break inside a scope item.
 const featured = {
-  title: '288 Lexington Avenue',
+  title: '556 Third Avenue',
   scope: [
-    ['Lintel installation'],
+    ['Balcony restoration, including repair', 'of the balcony floors'],
     ['Demolition work'],
-    ['Exterior joint sealing and waterproofing'],
-    ['Brick repointing'],
-    ['Cleaning of the stone elements', 'framing the windows'],
+    ['Exterior painting and joint sealing'],
+    ['Formwork for rebuilding the balcony fronts'],
     ['Suspended scaffolding installation'],
   ],
 };
@@ -29,39 +28,39 @@ const projects = [
     scope: ['Parapet construction and restoration', 'Exterior cladding installation', 'Exterior joint sealing and waterproofing', 'Brick repointing', 'Stone work', 'Roofing work'],
   },
   {
-    title: '635 Morris Avenue', img: morris, pos: 'p-low',
-    alt: 'Two FORA workers in hi-vis gear laying a green membrane at 635 Morris Avenue',
-    scope: ['Metal column and lintel installation', 'Structural welding', 'Brick laying and repointing', 'Exterior joint sealing', 'Roofing work', 'Suspended scaffolding installation'],
-  },
-  {
     title: '494 Manhattan Avenue', img: manhattan, pos: 'p-mid',
     alt: 'Scaffolding inside the light well of 494 Manhattan Avenue',
     scope: ['Demolition work', 'Metal framing installation', 'Brick laying and repointing', 'Structural beam installation', 'Welding work'],
   },
   {
-    title: '556 Third Avenue', img: third, pos: 'p-low',
-    alt: 'Workers in helmets on a balcony high above the street at 556 Third Avenue',
-    scope: ['Balcony restoration, including repair of the balcony floors', 'Demolition work', 'Exterior painting and joint sealing', 'Formwork for rebuilding the balcony fronts', 'Suspended scaffolding installation'],
+    title: '30-40 21st Street', img: balcony, pos: 'p-balcony',
+    alt: 'Two workers in harnesses applying a grey coating to a balcony floor at 30-40 21st Street',
+    scope: ['[Scope of work to come]'],
+  },
+  {
+    title: 'Garages', img: garage, pos: 'p-garage',
+    alt: 'Worker breaking out concrete on a parking garage ceiling with the reinforcing steel exposed',
+    scope: ['Structural repairs', 'Waterproofing'],
   },
 ];
 ---
 <section id="projects" class="rw" aria-labelledby="rw-title">
   <div class="container rw__inner">
     <div class="rw__head">
-      <h2 id="rw-title" class="t-h2 text-forest" data-reveal>Recent work</h2>
+      <h2 id="rw-title" class="t-h2 text-forest" data-reveal>Projects</h2>
       <a href="/projects/" class="btn btn--ghost rw__all rw__all--top">
         <span class="btn__label">All projects<Icon name="arrow" /></span>
       </a>
     </div>
 
     <article class="rw-feature" data-reveal>
-      <div class="photo rw-feature__photo">
+      <div class="photo rw-feature__photo p-low">
         <Picture
-          src={lexington}
+          src={third}
           formats={['avif', 'webp']}
           widths={[400, 700, 846, 1200, 1692]}
           sizes="(min-width: 1440px) 846px, (min-width: 1024px) 60vw, calc(100vw - 40px)"
-          alt="Suspended scaffold rig on the brick facade of 288 Lexington Avenue, seen from above the avenue"
+          alt="Two FORA Restoration workers in hard hats on a rig high above the street at 556 Third Avenue"
           loading="lazy"
         />
       </div>
@@ -117,7 +116,7 @@ const projects = [
       formats={['avif', 'webp']}
       widths={[390, 780, 1170]}
       sizes="100vw"
-      alt="FORA worker in a white helmet and safety harness on the rig at 288 Lexington Avenue"
+      alt="FORA worker in a white helmet and safety harness on the rig"
       loading="lazy"
     />
   </div>
@@ -189,6 +188,8 @@ const projects = [
   .p-cabrini :global(img) { object-position: 50% 34%; }
   .p-low :global(img) { object-position: 50% 94%; }
   .p-mid :global(img) { object-position: 50% 50%; }
+  .p-balcony :global(img) { object-position: 50% 42%; }
+  .p-garage :global(img) { object-position: 60% 60%; }
 
   /* Hover: photo scales to 103% */
   .photo :global(img) { transition: transform 300ms ease-out; }

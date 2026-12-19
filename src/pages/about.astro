@@ -5,7 +5,6 @@ import PageHero from '../components/about/PageHero.astro';
 import Story from '../components/about/Story.astro';
 import Promises from '../components/about/Promises.astro';
 import Credentials from '../components/about/Credentials.astro';
-import Team from '../components/home/Team.astro';
 import Suppliers from '../components/home/Suppliers.astro';
 import Contact from '../components/home/Contact.astro';
 
@@ -30,15 +29,14 @@ const schema = [
 ];
 ---
 <Base
-  title="About FORA Corp | Exterior Restoration Contractor, NYC"
-  description="FORA Corp is a Bronx general contractor for exterior building restoration: facade, masonry, roofing and waterproofing in all five boroughs and Connecticut."
+  title="About FORA Restoration | Exterior Restoration Contractor, NYC"
+  description="FORA Restoration is a Bronx general contractor for exterior building restoration: facade, masonry, roofing and waterproofing across the Tri-State Area."
   schema={schema}
 >
   <PageHero />
   <Story />
   <Promises />
   <Credentials />
-  <Team />
   <Suppliers />
   <Contact source="About page" />
 </Base>

@@ -4,8 +4,6 @@
 import { Picture } from 'astro:assets';
 import brickTrees from '../../assets/photos/brick-building-trees.jpg';
 import brickTanCorner from './photos/brick-tan-corner-trees.jpg';
-import cornerWhite from '../../assets/photos/building-corner-white.jpg';
-import tallStreet from '../../assets/photos/building-tall-street.jpg';
 import brownstone from './photos/brownstone-fire-escapes.jpg';
 import church from '../../assets/photos/church-facade.jpg';
 import treesStreet from '../../assets/photos/building-trees-street.jpg';
@@ -19,8 +17,6 @@ import towersLookup from '../../assets/photos/towers-lookup.jpg';
 const photos = [
   { src: brickTrees, alt: 'Red brick apartment block behind bare street trees' },
   { src: brickTanCorner, alt: 'Brick and tan stone apartment building beside a bare tree on a sunny sidewalk' },
-  { src: cornerWhite, alt: 'Pale corner apartment tower on a Manhattan intersection' },
-  { src: tallStreet, alt: 'Tall pale apartment building above parked cars and yellow cabs' },
   { src: brownstone, alt: 'Brownstone walk-up with black fire escapes' },
   { src: church, alt: 'Brick church facade with arched windows' },
   { src: treesStreet, alt: 'Brick apartment buildings above a tree-lined street' },
@@ -34,7 +30,7 @@ const photos = [
 <section class="pb" aria-labelledby="pb-title">
   <div class="container pb__inner">
     <div class="pb__head">
-      <h2 id="pb-title" class="t-h2 text-forest" data-reveal>Buildings we’ve<br class="pb-br" /> worked on</h2>
+      <h2 id="pb-title" class="t-h2 text-forest" data-reveal>Featured projects</h2>
       <p class="t-body text-stone pb__intro" data-reveal>A few of the New York buildings our crews have restored.</p>
     </div>
     <ul role="list" class="pb__wall">
@@ -61,7 +57,7 @@ const photos = [
   .pb__intro { flex: 0 1 440px; }
   .pb-br { display: none; }
 
-  .pb__wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .pb__wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
   .pb__photo { aspect-ratio: 308 / 206; }
   .pb__photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
 

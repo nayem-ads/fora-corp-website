@@ -76,7 +76,7 @@ const SERVICE_OPTIONS = [...SERVICES.map((s) => s.label), 'Not sure yet'];
         </div>
         <div class="item">
           <dt class="t-label">Office hours</dt>
-          <dd class="hours">[Office hours to come]</dd>
+          <dd class="hours">{SITE.hours}</dd>
         </div>
       </dl>
       <div class="area">
@@ -137,7 +137,7 @@ const SERVICE_OPTIONS = [...SERVICES.map((s) => s.label), 'Not sure yet'];
 
   .area { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid var(--line); }
   .boroughs {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, auto); grid-auto-flow: column;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 24px; row-gap: 6px; margin: 0; font-size: 17px; line-height: 27px;
   }
 
@@ -196,7 +196,7 @@ const SERVICE_OPTIONS = [...SERVICES.map((s) => s.label), 'Not sure yet'];
     .email { font-size: 22px; line-height: 28px; padding-block: 8px; margin-block: -8px; }
     .address { font-size: 17px; line-height: 27px; }
     .area { gap: 14px; padding-top: 20px; }
-    .boroughs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: 16px; }
+    .boroughs { grid-template-columns: minmax(0, 1fr); column-gap: 16px; }
     .card { gap: 28px; padding: 24px; max-width: none; }
     .fields { grid-template-columns: minmax(0, 1fr); }
     .field--area textarea { height: 120px; }

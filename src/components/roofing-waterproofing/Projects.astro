@@ -3,7 +3,7 @@
 import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import cabrini from '../../assets/photos/building-netted.jpg';
-import morris from '../../assets/photos/workers-green-membrane.jpg';
+import balcony from '../../assets/photos/balcony-coating-21st.jpg';
 
 const projects = [
   {
@@ -12,15 +12,15 @@ const projects = [
     scope: [['Parapet construction and restoration', 'Exterior cladding installation', 'Exterior joint sealing and waterproofing'], ['Brick repointing', 'Stone work', 'Roofing work']],
   },
   {
-    title: '635 Morris Avenue', img: morris, pos: 'p-morris',
-    alt: 'FORA Corp crew on a suspended rig fixing a membrane to the brick wall at 635 Morris Avenue',
-    scope: [['Metal column and lintel installation', 'Structural welding', 'Brick laying and repointing'], ['Exterior joint sealing', 'Roofing work', 'Suspended scaffolding installation']],
+    title: '30-40 21st Street', img: balcony, pos: 'p-morris',
+    alt: 'Two workers in harnesses applying a grey coating to a balcony floor at 30-40 21st Street',
+    scope: [['[Scope of work to come]'], []],
   },
 ];
 ---
 <section class="pj" aria-labelledby="pj-title">
   <div class="container pj__inner">
-    <h2 id="pj-title" class="t-h2 text-forest" data-reveal>Projects with roofing work</h2>
+    <h2 id="pj-title" class="t-h2 text-forest" data-reveal>Waterproofing and roofing projects</h2>
 
     <div class="pj__row" data-pj-row role="region" aria-label="Projects with roofing work">
       {projects.map((p) => (
@@ -87,7 +87,7 @@ const projects = [
   .pj-card__photo { position: relative; aspect-ratio: 628 / 352; overflow: hidden; background: var(--mist); }
   .pj-card__photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease-out; }
   .p-cabrini :global(img) { object-position: 50% 37.2%; }
-  .p-morris :global(img) { object-position: 50% 85.1%; }
+  .p-morris :global(img) { object-position: 50% 55%; }
   .pj-card:hover .pj-card__photo :global(img) { transform: scale(1.03); }
   .pj-card__body { display: flex; flex-direction: column; gap: 12px; }
   .pj-card h3 { color: var(--ink); }

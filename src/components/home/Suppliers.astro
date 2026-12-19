@@ -1,42 +1,69 @@
 ---
-// Figma: desktop 23:33 "Suppliers", mobile 30:243. Logos are client placeholders ("Logo to come").
-const SUPPLIERS = ['Siplast', 'Kemper', 'Twone Stone', 'Cathedral Stone', 'White Cap', 'Extech'];
+// Suppliers row. Logos scroll sideways (the client asked for the movement on Exo Industries' vendor row).
+// To add a logo: put the supplier's own file in src/assets/suppliers/ and name it in the list below.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import kemper from '../../assets/suppliers/kemper.jpg';
+import cathedral from '../../assets/suppliers/cathedral-stone.png';
+
+// `dark`: the supplier's own logo file is white, so its plate is dark.
+const SUPPLIERS: { name: string; logo?: ImageMetadata; dark?: boolean }[] = [
+  { name: 'Siplast' },
+  { name: 'Kemper', logo: kemper },
+  { name: 'Twone Stone' },
+  { name: 'Cathedral Stone', logo: cathedral, dark: true },
+  { name: 'White Cap' },
+  { name: 'Extech' },
+];
 ---
 <section id="suppliers" class="suppliers" aria-labelledby="suppliers-title">
-  <div class="container row">
-    <h2 id="suppliers-title" class="t-h2 text-forest" data-reveal>Materials from suppliers we trust</h2>
-    <ul class="plates" role="list">
-      {SUPPLIERS.map((name) => (
-        <li class="plate" data-reveal>
-          <span class="t-h4">{name}</span>
-          <span class="t-small text-stone">Logo to come</span>
+  <div class="container">
+    <h2 id="suppliers-title" class="t-h2 text-forest" data-reveal>Suppliers</h2>
+  </div>
+  <div class="marquee">
+    <ul class="marquee__track" role="list">
+      {[0, 1].map((copy) => SUPPLIERS.map((s) => (
+        <li class:list={['plate', s.dark && 'plate--dark']} aria-hidden={copy === 1 ? 'true' : undefined}>
+          {s.logo
+            ? <Image src={s.logo} alt={copy === 0 ? s.name : ''} height={112} class="plate__logo" loading="lazy" />
+            : <span class="plate__name">{s.name}</span>}
         </li>
-      ))}
+      )))}
     </ul>
   </div>
 </section>
 
 <style>
-  .suppliers { background: var(--white); padding-block: 96px; }
-  .row { display: flex; align-items: center; gap: 104px; }
-  .row h2 { flex: 0 0 410px; }
-  .plates { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
-  .plate {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-    height: 128px; padding-inline: 12px; background: var(--bone); border-radius: var(--radius); text-align: center;
+  .suppliers { background: var(--white); padding-block: 96px; overflow: hidden; }
+  .suppliers h2 { margin-bottom: 40px; }
+  .marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
-  .plate .t-h4 { color: var(--ink); }
+  .marquee__track { display: flex; width: max-content; margin: 0; padding: 0; animation: suppliers-scroll 36s linear infinite; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  .plate {
+    flex: none; display: flex; align-items: center; justify-content: center;
+    height: 112px; min-width: 240px; padding-inline: 40px; margin-right: 16px;
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .plate--dark { background: var(--ink); border-color: var(--ink); }
+  .plate :global(.plate__logo) { height: 56px; width: auto; max-width: 220px; object-fit: contain; }
+  .plate__name { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+  @keyframes suppliers-scroll { to { transform: translateX(-50%); } }
 
-  @media (max-width: 1199px) {
-    .row { flex-direction: column; align-items: stretch; gap: 32px; }
-    .row h2 { flex: none; max-width: 410px; }
-    .plates { flex: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { -webkit-mask-image: none; mask-image: none; }
+    .marquee__track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; gap: 16px; padding-inline: 20px; }
+    .plate { margin-right: 0; }
+    .plate[aria-hidden='true'] { display: none; }
   }
   @media (max-width: 767px) {
     .suppliers { padding-block: 56px; }
-    .row { gap: 24px; }
-    .row h2 { max-width: none; }
-    .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .plate { height: 96px; gap: 2px; padding-inline: 8px; }
+    .suppliers h2 { margin-bottom: 24px; }
+    .plate { height: 88px; min-width: 180px; padding-inline: 28px; margin-right: 12px; }
+    .plate :global(.plate__logo) { height: 44px; max-width: 160px; }
+    .plate__name { font-size: 18px; line-height: 24px; }
   }
 </style>
