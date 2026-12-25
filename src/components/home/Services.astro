@@ -57,8 +57,8 @@ const cards = services.filter((s) => s.layout === 'card');
               <Picture
                 src={s.photo}
                 formats={['avif', 'webp']}
-                widths={[400, 640, 960, 1280]}
-                sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 100vw"
+                widths={[400, 560, 720, 880, 1080, 1280]}
+                sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, (min-width: 768px) 100vw, calc(100vw - 40px)"
                 alt={s.alt ?? ''}
                 class="svc__img"
               />
@@ -99,8 +99,8 @@ const cards = services.filter((s) => s.layout === 'card');
                 <Picture
                   src={s.photo}
                   formats={['avif', 'webp']}
-                  widths={[400, 640, 960, 1280]}
-                  sizes="(min-width: 1440px) 628px, (min-width: 768px) 48vw, 100vw"
+                  widths={[400, 560, 720, 880, 1080, 1280]}
+                  sizes="(min-width: 1440px) 628px, (min-width: 768px) 48vw, calc(100vw - 40px)"
                   alt={s.alt ?? ''}
                   class="svc__img"
                 />

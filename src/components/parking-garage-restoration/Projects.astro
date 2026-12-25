@@ -15,7 +15,7 @@ const projects = [
       {projects.map((p) => (
         <article class="gp-card" data-reveal>
           <div class="gp-card__media photo">
-            <Picture src={p.img} formats={['avif', 'webp']} widths={[400, 640, 960, 1256]} sizes="(min-width: 1440px) 628px, (min-width: 768px) 48vw, 280px" alt={p.alt} loading="lazy" />
+            <Picture src={p.img} formats={['avif', 'webp']} widths={[400, 560, 760, 960, 1256]} sizes="(min-width: 1440px) 628px, (min-width: 768px) 48vw, 280px" alt={p.alt} loading="lazy" />
           </div>
           <div class="gp-card__body">
             <h3 class="t-h4">{p.title}</h3>

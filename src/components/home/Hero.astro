@@ -1,16 +1,41 @@
 ---
 // Figma V4: desktop 19:52 · mobile 29:17 (film area) + 29:24 (copy) + 29:38 (promises)
-import { Picture, getImage } from 'astro:assets';
+// One <video>, two films: the <source media> picks the wide film from 768px and the tall one below.
+import { getImage } from 'astro:assets';
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
-import { SITE, HERO_VIDEO, HERO_VIDEO_MOBILE } from '../../data/site';
-import mobilePoster from '../../assets/photos/hero-mobile-poster.jpg';
+import { SITE } from '../../data/site';
+// Films are imported so the build gives them a fingerprinted /_astro/ address that browsers can cache for a year.
+import desktopFilm from '../../assets/video/hero-desktop.mp4?url';
+import mobileFilm from '../../assets/video/hero-mobile.mp4?url';
+// The exact first frame of each film. It paints first, so the film appears to be there from the first moment.
+import desktopFrame from '../../assets/photos/hero-desktop-frame.jpg';
+import mobileFrame from '../../assets/photos/hero-mobile-frame.jpg';
+// Stills for visitors who ask their device for reduced motion (no film is downloaded for them).
+import mobileStill from '../../assets/photos/hero-mobile-poster.jpg';
 import heroPhoto from '../../assets/photos/scaffold-brick-wide.jpg';
 
-const poster = HERO_VIDEO ? await getImage({ src: heroPhoto, width: 1920, format: 'webp' }) : null;
-// Phone-only film: the <source> carries a media query, so desktop never downloads it.
-const mobileFilm = !HERO_VIDEO && HERO_VIDEO_MOBILE ? HERO_VIDEO_MOBILE : null;
-const mPoster = mobileFilm ? await getImage({ src: mobilePoster, width: 780, format: 'webp' }) : null;
+type Fmt = 'avif' | 'webp';
+const srcset = async (src: ImageMetadata, widths: number[], format: Fmt) =>
+  (await Promise.all(widths.map(async (w) => `${(await getImage({ src, width: w, format })).src} ${w}w`))).join(', ');
+const PHONE = '(max-width: 767px)';
+const STILL = '(prefers-reduced-motion: reduce)';
+const MOVING = '(prefers-reduced-motion: no-preference)';
+// First match wins: phone still, phone first frame, desktop still, desktop first frame.
+const layers: { media?: string; src: ImageMetadata; widths: number[]; sizes?: string }[] = [
+  { media: `${PHONE} and ${STILL}`, src: mobileStill, widths: [480] },
+  { media: PHONE, src: mobileFrame, widths: [480] },
+  { media: STILL, src: heroPhoto, widths: [960, 1280, 1920], sizes: '100vw' },
+  { src: desktopFrame, widths: [848] },
+];
+const sources = (
+  await Promise.all(
+    layers.map(async (l) =>
+      Promise.all((['avif', 'webp'] as Fmt[]).map(async (f) => ({ media: l.media, sizes: l.sizes, type: `image/${f}`, srcset: await srcset(l.src, l.widths, f), width: l.src.width, height: l.src.height }))),
+    ),
+  )
+).flat();
+const fallback = await getImage({ src: desktopFrame, width: 848, format: 'jpg' });
 
 const promises: { title: string; text: string; href?: string }[] = [
   { title: 'Emergency service', href: '/emergency-service/', text: 'When a facade, parapet or roof can’t wait, call the office. We take emergency exterior repairs.' },
@@ -18,27 +43,16 @@ const promises: { title: string; text: string; href?: string }[] = [
   { title: 'Free estimates', text: 'Tell us about the building. We look at the exterior and price the work at no cost.' },
 ];
 ---
-<section class:list={['hero', mobileFilm && 'hero--mvideo']} data-hero aria-labelledby="hero-title">
+<section class="hero" data-hero aria-labelledby="hero-title">
   <div class="hero__media">
-    {HERO_VIDEO ? (
-      <video class="hero__video" data-hero-video src={HERO_VIDEO} poster={poster?.src} muted autoplay loop playsinline preload="auto" aria-label="FORA Restoration crew restoring a brick facade from a suspended scaffold"></video>
-    ) : (
-      <Picture
-        src={heroPhoto}
-        formats={['avif', 'webp']}
-        widths={[640, 960, 1280, 1920]}
-        sizes="100vw"
-        alt="FORA Restoration crew on a suspended scaffold restoring a red brick facade in New York"
-        loading="eager"
-        fetchpriority="high"
-        class="hero__img"
-      />
-    )}
-    {mobileFilm && (
-      <video class="hero__mvideo" data-hero-video poster={mPoster?.src} muted autoplay loop playsinline preload="metadata" aria-label="Crew on a suspended rig working on a stone facade, filmed from the air">
-        <source src={mobileFilm} media="(max-width: 767px)" type="video/mp4" />
-      </video>
-    )}
+    <picture>
+      {sources.map((x) => <source media={x.media} type={x.type} srcset={x.srcset} sizes={x.sizes} width={x.width} height={x.height} />)}
+      <img class="hero__img" src={fallback.src} width="848" height="480" alt="Aerial view of crews on suspended scaffolds working on building facades" loading="eager" fetchpriority="high" />
+    </picture>
+    <video class="hero__video" data-hero-video muted autoplay loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback>
+      <source src={mobileFilm} media={`${PHONE} and ${MOVING}`} type="video/mp4" />
+      <source src={desktopFilm} media={`(min-width: 768px) and ${MOVING}`} type="video/mp4" />
+    </video>
     <div class="hero__shade" aria-hidden="true"></div>
 
     <div class="hero__copy container">
@@ -55,17 +69,6 @@ const promises: { title: string; text: string; href?: string }[] = [
       </div>
     </div>
 
-    {HERO_VIDEO && (
-      <div class="hero__film container">
-        <button type="button" class="film-btn" data-film-play>
-          <svg class="film-btn__icon" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true" focusable="false">
-            <path d="M43 22C43 33.598 33.598 43 22 43C10.402 43 1 33.598 1 22C1 10.402 10.402 1 22 1C33.598 1 43 10.402 43 22Z" stroke-width="1.5" stroke="currentColor" />
-            <path d="M18 14.5V29.5L30 22L18 14.5Z" fill="currentColor" />
-          </svg>
-          <span>Play the film (0:15)</span>
-        </button>
-      </div>
-    )}
   </div>
 
   <div class="hero__promises container">
@@ -94,19 +97,17 @@ const promises: { title: string; text: string; href?: string }[] = [
   card?.addEventListener('animationend', () => card.classList.add('is-done'), { once: true });
 
   const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-  const playBtn = document.querySelector<HTMLButtonElement>('[data-film-play]');
-  if (video) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.removeAttribute('autoplay');
-      video.pause();
-    }
-    playBtn?.addEventListener('click', () => {
-      video.muted = false;
-      video.controls = true;
-      video.currentTime = 0;
-      video.play().catch(() => {});
-      playBtn.closest('.hero__film')?.setAttribute('hidden', '');
-      video.focus();
+  if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.addEventListener('playing', () => video.classList.remove('is-held'));
+    // The autoplay attribute waits until the browser expects to play through without stopping.
+    // Asking directly starts the film on its first frames.
+    video.play().catch((err: DOMException) => {
+      if (err.name !== 'NotAllowedError') return;
+      // The device refused autoplay (iPhone Low Power Mode, for one). Show the still and start on the first touch or key.
+      video.classList.add('is-held');
+      const start = () => { video.play().catch(() => {}); };
+      addEventListener('pointerdown', start, { once: true, passive: true });
+      addEventListener('keydown', start, { once: true });
     });
   }
 </script>
@@ -114,11 +115,13 @@ const promises: { title: string; text: string; href?: string }[] = [
 <style>
   .hero { position: relative; background: var(--white); padding-bottom: 64px; }
 
-  /* ---- Film / still (19:53) ---- */
+  /* ---- Film over its first frame (19:53) ---- */
   .hero__media { position: relative; height: 660px; overflow: hidden; background: var(--deep); color: var(--white); }
-  .hero__media :global(picture) { position: absolute; inset: 0; }
-  .hero__media :global(.hero__img),
+  .hero__media picture { position: absolute; inset: 0; }
+  .hero__img,
   .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .hero__video.is-held { visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) { .hero__video { display: none; } }
   .hero__shade {
     position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(90deg, rgba(10, 26, 15, 0.84) 0%, rgba(10, 26, 15, 0.46) 42%, rgba(10, 26, 15, 0) 78%);
@@ -135,16 +138,6 @@ const promises: { title: string; text: string; href?: string }[] = [
   .hero__actions :global(.hero-cta .btn__arrow) { background: var(--deep); color: var(--leaf); }
   .hero__actions :global(.hero-call .btn__label) { padding-inline: 22px; }
   .hero__actions :global(.btn:focus-visible) { outline-color: var(--white); }
-
-  /* ---- Film control (19:65) ---- */
-  .hero__film { position: absolute; left: 0; right: 0; bottom: 100px; display: flex; justify-content: flex-end; pointer-events: none; }
-  .film-btn {
-    pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none;
-    color: var(--white); font-size: 14px; line-height: 20px; font-weight: 500;
-  }
-  .film-btn__icon { flex: none; transition: transform 200ms ease; }
-  .film-btn:hover .film-btn__icon { transform: scale(1.06); }
-  .film-btn:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
 
   /* ---- Promises (19:70) ---- */
   .hero__promises { position: relative; z-index: 2; margin-top: -72px; }
@@ -188,13 +181,10 @@ const promises: { title: string; text: string; href?: string }[] = [
   @media (max-width: 767px) {
     .hero { padding-bottom: 0; }
     .hero__media { height: auto; overflow: visible; background: var(--forest); }
-    .hero__media :global(picture),
-    .hero__media :global(.hero__img),
-    .hero__video { position: relative; inset: auto; display: block; height: 300px; }
-    .hero__media :global(.hero__img),
-    .hero__video { object-position: 87% 50%; }
+    .hero__media picture { position: relative; inset: auto; display: block; height: 420px; background: var(--deep); }
+    .hero__video { inset: 0 0 auto 0; height: 420px; }
     .hero__shade {
-      inset: 160px 0 auto 0; height: 140px;
+      inset: 280px 0 auto 0; height: 140px;
       background: linear-gradient(180deg, rgba(10, 26, 15, 0) 0%, rgba(10, 26, 15, 0.75) 100%);
     }
     .hero__copy { padding: 28px 20px 32px; background: var(--forest); }
@@ -203,10 +193,6 @@ const promises: { title: string; text: string; href?: string }[] = [
     .hero__actions :global(.btn) { display: flex; width: 100%; }
     .hero__actions :global(.btn__label) { flex: 1; }
     .hero__actions :global(.hero-call .btn__label) { justify-content: center; }
-
-    .hero__film { top: 244px; bottom: auto; justify-content: flex-start; }
-    .film-btn { gap: 10px; min-height: 44px; }
-    .film-btn__icon { width: 36px; height: 36px; }
 
     .hero__promises { margin-top: 0; padding: 8px 20px 36px; }
     .promises { flex-direction: column; border: 0; border-radius: 0; box-shadow: none; overflow: visible; animation: none; }
@@ -223,11 +209,4 @@ const promises: { title: string; text: string; href?: string }[] = [
     }
   }
 
-  /* Phone-only film (HERO_VIDEO_MOBILE) */
-  .hero__mvideo { display: none; }
-  @media (max-width: 767px) {
-    .hero--mvideo .hero__media :global(picture) { display: none; }
-    .hero--mvideo .hero__mvideo { display: block; width: 100%; height: 420px; object-fit: cover; object-position: 50% 50%; background: var(--deep); }
-    .hero--mvideo .hero__shade { inset: 280px 0 auto 0; }
-  }
 </style>

@@ -21,13 +21,6 @@ export const SITE = {
   social: [] as { label: string; href: string }[],
 };
 
-// Hero film. Drop the client's WebBanner.mp4 into /public/video/ and set this to
-// '/video/hero.mp4'. While null, the hero shows the still photo and hides "Play the film".
-export const HERO_VIDEO: string | null = null;
-
-// Phone-only hero film (vertical, muted, looping). Shown below 768px; desktop keeps the photo.
-export const HERO_VIDEO_MOBILE: string | null = '/video/hero-mobile.mp4';
-
 // FormSubmit (https://formsubmit.co): no API key. The first submission sends a
 // one-time activation email to LEAD_EMAIL; click it and forms start delivering.
 export const LEAD_EMAIL = 'nayem.adsmanager@gmail.com';

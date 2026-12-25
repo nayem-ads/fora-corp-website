@@ -17,7 +17,7 @@ Marketing site for FORA Restoration (exterior building restoration, New York Cit
 | `/thank-you/` | form success page (noindex) |
 
 ## Placeholders to replace (client assets)
-- Hero film: put `WebBanner.mp4` in `public/video/hero.mp4` and set `HERO_VIDEO = '/video/hero.mp4'` in `src/data/site.ts`.
+- Hero film: replace `src/assets/video/hero-desktop.mp4` (768px and wider) or `hero-mobile.mp4` (phones), and save each film's first frame as `src/assets/photos/hero-desktop-frame.jpg` / `hero-mobile-frame.jpg` so the film starts without a jump.
 - Team portraits, supplier logos, testimonials, stats (`[00]`), licence / insurance / warranty text, social links:
   every bracketed `[...]` value on the page.
 

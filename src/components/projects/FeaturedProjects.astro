@@ -66,8 +66,10 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           <Picture
             src={p.photo.src}
             formats={['avif', 'webp']}
-            widths={[400, 640, 1040]}
-            sizes="(min-width: 1440px) 520px, (min-width: 1024px) 36vw, (min-width: 768px) 60vw, calc(64vw - 20px)"
+            widths={p.detail ? [400, 480, 640, 800, 1040] : [400, 560, 720, 846, 1066]}
+            sizes={p.detail
+              ? '(min-width: 1440px) 520px, (min-width: 1024px) 36vw, (min-width: 768px) 60vw, calc(64vw - 20px)'
+              : '(min-width: 1440px) 846px, (min-width: 1024px) 59vw, (min-width: 768px) 89vw, calc(100vw - 40px)'}
             alt={p.photo.alt}
             loading="lazy"
             class={p.photo.crop ? `crop-${p.photo.crop}` : undefined}
@@ -78,8 +80,8 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           <Picture
             src={p.detail!.src}
             formats={['avif', 'webp']}
-            widths={[240, 400, 604]}
-            sizes="(min-width: 1440px) 302px, (min-width: 1024px) 21vw, (min-width: 768px) 36vw, calc(36vw - 20px)"
+            widths={[240, 320, 400, 480, 604]}
+            sizes="(min-width: 1440px) 310px, (min-width: 1024px) 27vw, (min-width: 768px) 36vw, 42vw"
             alt={p.detail!.alt}
             loading="lazy"
           />
